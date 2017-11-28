@@ -3,7 +3,8 @@ konfigurace - konfigurace solr a webapp - lokace konfiguracnich souboru a popis 
 
 Jak to funguje, co se kam dotazuje - aplikace kam saha, kam co posila:
 
-Indexace 
+Indexace: 
+![](Domain Model.png)
 
 Dotazovani 
 
