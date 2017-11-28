@@ -14,10 +14,11 @@ Indexace probehne dvoufazove:
 
 Dalsi pomocne cores: 
   - heslar pro zobrazeni seznamu hodnot z ruznych heslaru. 
-  - translations: pro preklad heslaru 
-  - favorites: 
+  - translations: pro preklad heslaru. 
+  - favorites: ulozene oblibene stranky uzivatelu. 
+
 Dotazovani 
-  -
+  Aplikake dotazuje index ulozen v core "dokument"
 
 funkce pro admina - admin v solr proc a co, admin v aplikaci, co nastavuje - AH
 Solr 
