@@ -4,7 +4,7 @@ konfigurace - konfigurace solr a webapp - lokace konfiguracnich souboru a popis 
 Jak to funguje, co se kam dotazuje - aplikace kam saha, kam co posila:
 
 Indexace: 
-![](https://github.com/ARUP-CAS/arup-da-amcr/wiki/Domain Model.png)
+![](https://github.com/ARUP-CAS/arup-da-amcr/wiki/Domain_Model.png)
 ![](Domain Model.png)
 
 Dotazovani 
