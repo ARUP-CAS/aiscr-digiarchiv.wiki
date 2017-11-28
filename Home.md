@@ -1,4 +1,5 @@
 # Digitální archiv AMČR
+Aplikace je určena pro zpřístupnění objektů AMČR formou vyhledávacího portálu koncovým uživatelům.
 
 ## Dokumentace:
 * [Instalace](#instalace)
@@ -51,7 +52,7 @@ Minimalní konfigurací serverové části je uživatel a heslo do API AMCR:
                 ...
   }
 
-Rozhranní má několik editovaltelných částí, ktere aplikace bude cist ze souboru nachazejicich v adresari texts konfiguracniho adresare. Jsou editovaltene takovym zpusobem nasledujuci casti:
+Rozhranní má několik editovaltelných částí, které bude aplikace číst ze souborů nachazejicich se v texts konfiguracniho adresare. Jsou editovaltene takovym zpusobem nasledujuci casti:
   
 1. about.html: Text na hlavni strance
 2. news.html: Text s novinkami v prave casti hlavni stranky
