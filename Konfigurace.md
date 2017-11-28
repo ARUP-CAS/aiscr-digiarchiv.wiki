@@ -1,0 +1,385 @@
+
+//Umisteni solr z pohledu aplikacniho serveru
+
+"solrhost": "http://localhost:8983/solr/",
+
+//Navez collection v solru
+
+	"core": "amcr/",
+
+//Nazev kolekce v solru
+ 
+	"exportCore": "export/",
+
+	"csvRelationsCore": "relations/",
+
+	"dokumentsCore": "dokument/",
+
+	"handlers" : ["select", "full"],
+
+
+// Minimalni Uzivatelska role pro spusteni indexace
+
+  "indexSecLevel" : "E",
+
+//Konfigurace prekladu
+
+	"translations": {
+
+		"jazyk_dokumentu": {
+
+			"heslar": "jazyk_dokumentu",
+
+			"label": "caption"
+		},
+
+		"typ_dokumentu": {
+
+			"heslar": "typ_dokumentu",
+
+			"label": "caption"
+
+		},
+
+		"organizace_autora": {
+
+			"heslar": "organizace",
+
+			"label": "caption"
+
+		},
+
+		"pristupnost_dokument": {
+
+			"heslar": "pristupnost_dokument",
+
+			"label": "vyznam"
+
+		},
+
+		"rada": {
+
+			"heslar": "rada",
+
+			"label": "vysvetlivka"
+
+		},
+
+		"ulozeni_originalu": {
+
+			"heslar": "ulozeni_originalu",
+
+			"label": "caption"
+
+		},
+
+		"material_dokumentu": {
+
+			"heslar": "material_dokumentu",
+
+			"label": "caption"
+
+		},
+
+		"katastr": {
+
+			"heslar": "katastr",
+
+			"label": "caption"
+
+		},
+		"okres": {
+			"heslar": "okresy",
+			"label": "full_name"
+		}
+	},
+	"typ_vazby": {
+		"1": "akce",
+		"5": "lokalita",
+		"23": "neidentifikovaná akce"
+	},
+	"kategoriet": {
+		"nálezová zpráva": "texty",
+		"příloha NZ/ZAA": "texty",
+		"expertní posudek": "texty",
+		"restaurátorská zpráva": "texty",
+		"investorská zpráva": "texty",
+		"hlášení/ZAA": "texty",
+		"text jiný": "texty",
+		"data analytická": "ddata",
+		"data geodetická": "ddata",
+		
+		"data geofyzikální": "ddata",
+		"data GPS": "ddata",
+		"data terénního výzkumu": "ddata",
+		"data vektorového plánu": "ddata",
+		"foto krajiny": "foto",
+    "foto lokality": "foto",
+    "foto výzkumu/sondy": "foto",
+    "foto osobní": "foto",
+		"foto osobní (mimo ter. výzkum)": "foto",
+		"foto pracovní": "foto",
+		"foto objektu": "foto",
+    "foto předmětu": "foto",
+    "foto mikro": "foto",
+    "foto konzervace": "foto",
+		
+		"letfoto krajiny": "lfoto",
+		"letfoto lokality": "lfoto",
+		"letfoto výzkumu": "lfoto",
+		"letfoto vegetačních příznaků": "lfoto",
+		"letfoto půdních příznaků": "lfoto",
+		"letfoto sněžných příznaků": "lfoto",
+		"letfoto stínových příznaků": "lfoto",
+		
+    
+		 "plán regionu": "mplany",
+		"plán lokality": "mplany",
+		"plán výzkumu": "mplany",
+		"plán sondy": "mplany",
+		"plán objektu": "mplany",
+		"mapa topografická": "mplany",
+		"mapa speciální": "mplany",
+		"mapa stará": "mplany",
+		"mapa historická": "mplany",
+				
+		"mapa EN/katastru": "mplany",
+		"mapa SMO5": "mplany",
+		"-": "neuvedeno"
+	},
+	"kategorie": {
+		"22": "foto",
+		"23": "foto",
+		"24": "lfoto",
+		"25": "lfoto",
+		"26": "lfoto",
+		"27": "lfoto",
+		"28": "lfoto",
+		"29": "lfoto",
+		"30": "lfoto",
+		"31": "mplany",
+		"10": "ddata",
+		"32": "mplany",
+		"11": "ddata",
+		"33": "mplany",
+		"12": "ddata",
+		"34": "mplany",
+		"13": "ddata",
+		"35": "mplany",
+		"14": "foto",
+		"36": "mplany",
+		"15": "foto",
+		"37": "mplany",
+		"16": "foto",
+		"38": "mplany",
+		"17": "foto",
+		"39": "mplany",
+		"18": "foto",
+		"19": "foto",
+		"1": "texty",
+		"2": "texty",
+		"3": "texty",
+		"4": "texty",
+		"5": "texty",
+		"6": "texty",
+		"7": "texty",
+		"8": "ddata",
+		"9": "ddata",
+		"40": "mplany",
+		"41": "mplany",
+		"20": "foto",
+		"42": "neuvedeno",
+		"21": "foto"
+	},
+  
+//Konfiguracni parametry pro dotazovani pre API. Pouziva se pro login
+
+	"amcrapi": {
+		"url": "http://kryton.smartgis.cz/~smetak/isamcr-p-5-8-21/xmlrpc/0/?t=600",
+		"user": "",
+		"pwd": "",
+		"params": {
+			...
+	},
+
+//Url pro indexace
+
+	"csvApiPoint": "http://api.archeologickamapa.cz/export_api/0/?do=%s&key=77ESt969465wt7V2Xp9Mt13jG",
+
+//Seznam tabulek pro indexace
+
+	"csvTables": [
+		"akce",
+		"pian",
+		"neident_akce",
+		"lokalita",
+		"dokumentacni_jednotka",
+		"jednotka_dokumentu",
+		"komponenta_dokumentu",
+		"komponenta",
+		"externi_zdroj"
+	],
+
+//Seznam vazebnych tabulek
+
+	"csvRelationTables": [
+		"vazba_projekt_akce",
+		"soubor",
+		"odkaz",
+		"nalez",
+		"nalez_dokumentu",
+		"extra_data",
+		"externi_odkaz"
+	],
+
+//Seznam indexovanych poli v kazde tabulce
+
+	"indexFieldsByType":{
+		"extra_data": [
+      "datum_vzniku",
+      "pas",
+      "easting",
+      "northing",
+      "zachovalost",
+      "nahrada",
+      "pocet_variant_originalu",
+      "index",
+      "odkaz",
+      "format",
+      "meritko",
+      "vyska",
+      "sirka",
+      "cislo_objektu",
+      "zeme",
+      "region",
+      "udalost",
+      "udalost_typ",
+      "rok_od",
+      "rok_do",
+      "osoby"
+      ],
+        
+        
+		"akce": ["stav","pristupnost","ident_cely","okres","katastr","dalsi_katastry","vedouci_akce",
+			"organizace","vedouci_akce_ostatni","organizace_ostatni","lokalizace","datum_zahajeni_v",
+			"datum_ukonceni_v","hlavni_typ","vedlejsi_typ","poznamka","ulozeni_nalezu"],
+		"lokalita":["stav","pristupnost","ident_cely","typ_lokality","okres","katastr",
+			"dalsi_katastry","nazev","druh","popis","poznamka"],
+		"soubor": ["nazev","rozsah","mimetype","size_bytes","filepath"],
+		"komponenta":["ident_cely","obdobi","jistota","presna_datace","areal",
+			"aktivita_sidlistni","aktivita_pohrebni","aktivita_vyrobni","aktivita_tezebni","aktivita_kultovni",
+			"aktivita_komunikace","aktivita_deponovani","aktivita_boj","aktivita_jina","aktivita_intruze","poznamka"],
+		"nalez":["typ_nalezu","kategorie","druh_nalezu","specifikace","pocet","poznamka"],
+		"pian":["ident_cely","geom","presnost","typ","centroid_e","centroid_n"]
+	},
+	"csvRelations": {
+		"akce":["odkaz", "jednotka_dokumentu"],
+		"lokalita":["odkaz", "jednotka_dokumentu"],
+		"pian":[],
+		"neident_akce":["odkaz", "jednotka_dokumentu"],
+		"dokumentacni_jednotka":[],
+		"jednotka_dokumentu":[],
+		"komponenta_dokumentu":[],
+		"komponenta":[],
+		"externi_zdroj":[]
+	},
+
+
+  "csvExcludeRelations":[
+    "foto osobní",
+    "foto události",
+    "foto objektu",
+    "foto předmětu",
+    "foto mikro",
+    "foto konzervace",
+    "plán objektu"
+  ],
+
+  "csvStavyAkce":["0", "4","5","8"],
+
+  "csvStavyLokalita":["1","3"],
+
+	"heslare":[
+    "organizace",
+    "uzivatele",
+    "kraje",
+    "okresy",
+    "katastr",
+    "specifikace_data",
+    "pristupnost",
+    "typ_dj",
+    "typ_sondy",
+    "obdobi_prvni",
+    "obdobi_druha",
+    "areal_prvni",
+    "areal_druha",
+    "typ_nalezu",
+    "objekt_kategorie",
+    "predmet_kategorie",
+    "objekt_druh",
+    "predmet_druh",
+    "tvar",
+    "presnost",
+    "typ_pian",
+    "typ_organizace",
+    "kulturni_pamatka",
+    "podnet",
+    "povrch",
+    "typ_lokality",
+    "aktivity",
+    "autorska_role",
+    "dohlednost",
+    "format_dokumentu",
+    "jazyk_dokumentu",
+    "letiste",
+    "material_dokumentu",
+    "nahrada",
+    "pocasi",
+    "rada",
+    "specifikace_objektu_prvni",
+    "specifikace_objektu_druha",
+    "typ_dokumentu",
+    "typ_dokumentu_selectable",
+    "typ_externiho_zdroje",
+    "typ_projektu",
+    "typ_udalosti",
+    "zachovalost",
+    "zeme",
+    "specifikace_predmetu",
+    "typ_akce_prvni",
+    "typ_akce_druha",
+    "posudek",
+    "ulozeni_originalu",
+    "zm10",
+    "zm50",
+    "typ_material_rada",
+    "druh_lokality_prvni",
+    "druh_lokality_druha"
+
+	],
+
+//Adresar zdrojovych obrazku
+
+	"imagesDir": "%HOME%/AMCR - soubory/",
+
+//Adresar pro generovanych nahledu
+
+	"thumbsDir": "%HOME%/.amcr/thumbs/",
+
+//Velikost malych nahledu
+
+	"thumbWidth": 100,
+	"thumbHeight": 100,
+
+//Velikost velkych nahledu
+
+	"mediumHeight": 1000,
+
+//Maximalni zpracovatelna velikost obrazku 
+
+	"maxPixels": 5000000,
+
+//Pruhlednost vodoznaku
+
+  "watermark.alpha": 0.5
+}
