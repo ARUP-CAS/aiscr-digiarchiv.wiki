@@ -1,7 +1,11 @@
 
 
 Solr:  
-  Solr bezi jako samostatni proces, defaultne v portu 8983. Pro spravne fungovani SOLru, ten by mel dostat tolik RAM jako je velikost indexu. V soucasne dobe 1GB. S rustem poctu dokumentu by si tenhle parametr mel zvetsovat.  
+  Je pouzita standartni instalace SOLR (viz [Solr Tutorial](http://lucene.apache.org/solr/guide/)).
+  Do %solrhome%/server/solr kopirovat konfiguracni soubory nalezenych v adresari: [https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr](https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr)  
+
+  Solr bezi jako samostatni proces, defaultne v portu 8983. Pro spravne fungovani SOLru, ten by mel dostat tolik RAM jako je velikost indexu. V soucasne dobe 1GB. S rustem poctu dokumentu by si tenhle parametr mel zvetsovat. Pamet SOLRu pridelime pomoci startovaci skriptu parametrem -m (viz [Solr Control Script Reference](http://lucene.apache.org/solr/guide/7_1/solr-control-script-reference.html))  
+  
 
 Tomcat startup parametry:  
   -Damcr_app_dir : nastavuje konfguracni adresar  
@@ -28,10 +32,13 @@ Dalsi pomocne cores:
 Dotazovani  
   Aplikake dotazuje index ulozen v core "dokument"   
 
-funkce pro admina - admin v solr proc a co, admin v aplikaci, co nastavuje - AH  
-Solr   
-App   
+funkce pro admina - admin v solr proc a co, admin v aplikaci, co nastavuje:  
+Solr:
+  
 
+   
+Aplikace:   
+  Konfigurace  
 
 funkce pro uzivatele - popis aplikace pro uzivatele, druhy uzivatelu  
 
