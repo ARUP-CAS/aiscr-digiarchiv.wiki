@@ -32,8 +32,9 @@ Dalsi pomocne cores:
   - favorites: ulozene oblibene stranky uzivatelu.  
 
 ### Dotazovani:  
-  Aplikake dotazuje index ulozen v core "dokument". Pri fulltextovem hledani jsou nalezene dokumenty obsahujici hledani vyraz v nasledujicich polich:  
+  Aplikake dotazuje index ulozen v core "dokument". Pri fulltextovem hledani jsou nalezene dokumenty obsahujici hledani vyraz ve vsech polich tabulek. Nektere tabulky maji omezene seznam poli:  
    `
+
     "akce": [
       "ident_cely",
       "stav",
@@ -53,6 +54,7 @@ Dalsi pomocne cores:
       "lokalizace",
       "ulozeni_nalezu"
     ],
+
     "dokumentacni_jednotka":[
       "ident_cely",
       "parent",
@@ -103,6 +105,7 @@ Dalsi pomocne cores:
       "rok_do",
       "osoby"
     ],
+
     "komponenta": [
       "ident_cely",
       "obdobi",
@@ -122,6 +125,7 @@ Dalsi pomocne cores:
       "aktivita_intruze",
       "poznamka"
     ],
+
     "komponenta_dokumentu":[
       "ident_cely",
       "parent",
@@ -143,6 +147,7 @@ Dalsi pomocne cores:
       "aktivita_intruze",
       "poznamka"
     ],
+
     "lokalita": [
       "ident_cely",
       "stav",
@@ -160,12 +165,14 @@ Dalsi pomocne cores:
       "popis",
       "poznamka"
     ],
+
     "nalez": [
       "druh_nalezu",
       "specifikace",
       "pocet",
       "poznamka"
     ],
+
     "neident_akce":[
       "ident_cely",
       "stav",
@@ -180,6 +187,7 @@ Dalsi pomocne cores:
       "pian",
       "poznamka"
     ],
+
     "soubor": [
       "nazev",
       "rozsah",
@@ -187,6 +195,7 @@ Dalsi pomocne cores:
       "size_bytes",
       "filepath"
     ],
+
     "pian": [
       "ident_cely",
       "geom",
@@ -204,12 +213,19 @@ Dalsi pomocne cores:
 funkce pro uzivatele - popis aplikace pro uzivatele, druhy uzivatelu  
 
 Popis:  
-  - Hledani  
-  - Rozsirene hledani  
-  - Mapa  
-  - Filtry  
-  - Detaily  
-  - Zobrazeni zaznamu  
-  - Prihlaseni  
-    . Druhy uzivatelu   
+  - Hledani: provadi fulltextove hledani  
+
+  - Rozsirene hledani: omezi hledani vyrazu na konkretni pole. Lze kombinovat vice poli  
+  - Mapa: zobrazuje PIANy nalezenych dokumentu na mape. Pri vetsim poctu nalezu mapa se zobrazuje jako grafu hustot vyskytu.    
+  - Filtry: lze omezit pocet nalezenych dokumentu filtrovani v pravem sloupci.    
+  - Detaily:  
+  - Zobrazeni zaznamu: pri dostatecnem opravneni lze prohlizet zvetsene nahledy dokumentu, a take stahnout soubory pripojene k dokumentu.    
+  - Prihlaseni:   
+    . Druhy uzivatelu: existuji sledujici typu uzivatelu:  
+      A	anonym  
+      B	badatel  
+      C	archeolog  
+      D	archivář  
+      E	administrátor  
+   
 
