@@ -1,7 +1,15 @@
 
-konfigurace - konfigurace solr a webapp - lokace konfiguracnich souboru a popis vyznamnych parametru a jejich moznosti -   
 
-Jak to funguje, co se kam dotazuje - aplikace kam saha, kam co posila:
+Solr: 
+  Solr bezi jako samostatni proces, defaultne v portu 8983. Pro spravne fungovani SOLru, ten by mel dostat tolik RAM jako je velikost indexu. V soucasne dobe 1GB. S rustem poctu dokumentu by si tenhle parametr mel zvetsovat. 
+
+Tomcat startup parametry: 
+  -Damcr_app_dir : nastavuje konfguracni adresar 
+  -Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider : tento parametr je nutno nastavit pro generovani nahledu z pdf. Zaroven musi byt nainstalovana spravna verze javy: jdk od Oracle 
+   -Xmx: pameti pridana procesu tomcatu. Nejvic vyzaduje generovani nahledu. Nektere obrazky jsou moc velke. Cim vic, tim lip. 
+
+Aplikace bezi pod tomcatem, ktery zaroven dotazuje SOLR pro ziskani dokumentu z indexu. 
+Nahledy obrazku jsou ulozene na disku, v konfiguracnim adresari. Prohlizec nema primy pristup. Aplikace je podava na zaklade prav uzivatelu.   
 
 Indexace: 
 Aplikace indexuje existujici databazi AMCR. Datovy model: 
