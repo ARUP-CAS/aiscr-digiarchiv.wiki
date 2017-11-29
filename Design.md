@@ -220,8 +220,8 @@ Popis:
   - Filtry: lze omezit pocet nalezenych dokumentu filtrovani v pravem sloupci.    
   - Detaily:  
   - Zobrazeni zaznamu: pri dostatecnem opravneni lze prohlizet zvetsene nahledy dokumentu, a take stahnout soubory pripojene k dokumentu.    
-  - Prihlaseni:   
-    . Druhy uzivatelu: existuji sledujici typu uzivatelu:  
+  - Prihlaseni:  Prihlaseni do systemu se provadi pomoci AMCR API.    
+    Existuji sledujici typu uzivatelu:  
       A	anonym  
       B	badatel  
       C	archeolog  
