@@ -207,25 +207,21 @@ Dalsi pomocne cores:
   `
 
    
-## Aplikace:   
-  Konfigurace  
+## Popis aplikace:   
+Přihlášení do aplikace probíhá prostřednictvím AMCR API. Existuji následující typy uživatelů:  
+* A anonym  
+* B badatel  
+* C archeolog  
+* D archivář  
+* E administrátor  
 
-funkce pro uzivatele - popis aplikace pro uzivatele, druhy uzivatelu  
-
-Popis:  
-  - Hledani: provadi fulltextove hledani  
-
-  - Rozsirene hledani: omezi hledani vyrazu na konkretni pole. Lze kombinovat vice poli  
-  - Mapa: zobrazuje PIANy nalezenych dokumentu na mape. Pri vetsim poctu nalezu mapa se zobrazuje jako grafu hustot vyskytu.    
-  - Filtry: lze omezit pocet nalezenych dokumentu filtrovani v pravem sloupci.    
+Popis vyhledávání v Digitálním archivu AMČR:  
+  - Hledani: provádí fulltextové vyhledávání v datech na základě dotazu zadaného uživatelem
+  - ROzšířené hledíni: omezuje hledaní výrazu na konkrétni zvolené pole. V dotazu lze kombinovat více polí opakováním pomocí "přidat další kriterium"  
+  - Mapa: zobrazuje PIANy nalezených dokumentů na mapě. Při vvětším počtu nálezu se mapa zobrazuje jako grafy hustoty vyskytu bodů.    
+  - Filtry: umožňuje počet vyhledaných dokumentů zůžit prostřednictvím hodnot filtrů v pravém sloupci.    
   - Detaily:  
-  - Zobrazeni zaznamu: pri dostatecnem opravneni lze prohlizet zvetsene nahledy dokumentu, a take stahnout soubory pripojene k dokumentu.    
-  - Prihlaseni:  Prihlaseni do systemu se provadi pomoci AMCR API.    
-    Existuji sledujici typu uzivatelu:  
-      A	anonym  
-      B	badatel  
-      C	archeolog  
-      D	archivář  
-      E	administrátor  
+  - Zobrazeni záznamu: umožňuje uživateli prohlížet zvětšené náhledy dokumentů, a take stažení připojených souborů, máli uživatel oprávnění.    
+ 
    
 
