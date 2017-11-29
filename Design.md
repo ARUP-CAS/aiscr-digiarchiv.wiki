@@ -35,6 +35,13 @@ App
 
 funkce pro uzivatele - popis aplikace pro uzivatele, druhy uzivatelu  
 
-Popis  
-Druhy uzivatelu   
+Popis:  
+  - Hledani  
+  - Rozsirene hledani  
+  - Mapa  
+  - Filtry  
+  - Detaily  
+  - Zobrazeni zaznamu  
+  - Prihlaseni  
+    . Druhy uzivatelu   
 
