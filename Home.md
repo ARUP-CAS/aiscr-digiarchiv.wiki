@@ -20,23 +20,23 @@ Digitální archiv AMČR je součástí Archeologického informačního systému
 ## Instalace
 Aplikace využívá technologie Java, Angular 2, bootstrap 3, leafletjs s OpenStreetMaps.
 
+Pro kompilaci kódu je nezbytné mít nainstalováno nodejs 4 nebo vyšší, nmp 3 nebo vyšší a angular-cli 1.0.0-beta.21
+
 > DN: nevím, zda to takto stačí, nejsou potřeba konkrétní verze? dobré by i krátké popisy, co se z daných technologií používá konkrétněji
 
-Pro kompilace je nutné mít nainstalováno nodejs 4 nebo vyšší, nmp 3 nebo vyšší a angular-cli 1.0.0-beta.21
-
 ## Konfigurace
-Konfigurace aplikace se řídí dvěma soubory:
+Konfigurace aplikace se řídí dvěma soubory, zvášť pro serverovou a klientskou část:
 
-Klientská část:
+* Klientská část:
 https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
 
-Serverová část:
+* Serverová část:
 https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
 
 > DN: konfigurační soubory jsou popsány neúplně, každý dostupný parametr by měl obsahovat popis v dokumentaci
 
-Konfiguraci je možno upravit externě. Výchozí umístění je %HOME%/.amcr/config.json.
- Umístění externího souboru lze změnit.
+Konfiguraci je možno upravovat externě. Výchozí umístění je %HOME%/.amcr/config.json.
+Umístění externího souboru lze změnit.
  1. pomocí systemové proměnné. Při startu tomcat přidáním JAVA proměnné -Damcr_app_dir=adresarkdebudeconfig.json
 nebo
  2. v nastavení context.xml aplikace.  <Parameter name="app_dir" value="/var/lib/archeo/amcr"
@@ -59,23 +59,23 @@ Minimalní konfigurací serverové části je uživatel a heslo do API AMCR:
                 ...
   }
 
-Rozhranní má několik editovaltelných částí, které bude aplikace číst ze souborů nachazejicich se v texts konfiguracniho adresare. Jsou editovaltene takovym zpusobem nasledujuci casti:
+Rozhranní má několik editovaltelných částí, které si aplikace čte ze souborů nachazejicich se v texts konfiguračního  adresářee. Takto lze editovat nasledujuci casti:
   
-1. about.html: Text na hlavni strance
-2. news.html: Text s novinkami v prave casti hlavni stranky
+* about.html: Text na hlavní stránce
+* news.html: Text s novinkami v pravé části hlavní stránky
 
-Lze lokalizovat pomoci sufixu s kodem jazyka. Napr. about_en.html bude aktivni pri rozhrani v anglickem jazyce.
+Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html bude aktivní při rozhraní přepnutém do anglického jazyka.
 
 
 ## Indexace
-Pro spusteni indexace slouzi servlet "indexer". 
-Plna reindexace
+Pro spuštění indexace slouží servlet "indexer". 
+Kompletní reindexace dat
 url_aplikace/indexer?action=FULL
-Parametrem clean muzeme pred tim zmazat index:
+Parametrem clean můžeme předem smazat index vyhledávacího systému:
 url_aplikace/indexer?action=FULL&clean=true
 
 Pro update
-Jeste neni podporovano. Bude: url_aplikace/indexer?action=UPDATE
+Ještě není podporováno. Bude: url_aplikace/indexer?action=UPDATE
 
 > DN: pokud něco zatím není, v dokumentaci neuvádět
 
