@@ -1,9 +1,6 @@
 # Digitální archiv AMČR
-Aplikace je určena pro zpřístupnění objektů AMČR formou vyhledávacího portálu koncovým uživatelům.
-Portál je dostupný na adrese
-http://digiarchiv.amapa.cz/home
-
 Digitální archiv Archeologické mapy ČR (AMČR) je webová aplikace určená k prohlížení digitálních dokumentů uložených v Archeologických ústavech AVČR v Praze a Brně. Archivy těchto institucí obsahují dokumentaci terénních archeologických výzkumů na území ČR od r. 1919 do současnosti a vzhledem k zákonné roli ústavů na poli památkové péče se dále rychle rozrůstají. Jde o největší soubory dokumentů k archeologickým výzkumům a nálezům na území ČR a o významnou součást našeho kulturního dědictví.
+Portál je dostupný na adrese : http://digiarchiv.amapa.cz/home
 
 Digitální archiv AMČR obsahuje textové dokumenty (nálezové zprávy, expertní posudky a hlášení), fotografie z terénních výzkumů, letecké snímky, mapy a plány a digitální data (tabulky, databáze, vektorovou grafiku apod.), vždy včetně popisných údajů. Dokumenty a další informace jsou průběžně přebírány z AMČR, s níž je Digitální archiv propojen i uživatelskými účty.
 
