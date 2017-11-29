@@ -8,7 +8,7 @@ Aplikace je určena pro zpřístupnění objektů AMČR formou vyhledávacího p
 * [Generovani nahledu](#generovani-nahledu)
 * [Lokalizace](#lokalizace)
 
-> DN: obecně doplnit - datová struktura, podmínky pro instalaci, základní informace o skladbě aplikace (jak je konstrouvaná) - představa je, že se v tom zorientuje i odborník mimo současný tým; z původní analýzy se jistě dá mnohé použít; množství informací odhadujte tak, jako byste měli vám neznámou aplikaci přebírat do správy - jaké byste v tu chvíli potřebovali informace; sám nedokážu ve všech bodech odhadnout, co je a není třeba (spoléhám na vás)
+> DN: obecně doplnit - datová struktura, podmínky pro instalaci, základní informace o skladbě aplikace (jak je konstrouvaná) - představa je, že se v tom zorientuje i odborník mimo současný tým; z původní analýzy se jistě dá mnohé použít; množství informací odhadujte tak, jako byste měli vám neznámou aplikaci přebírat do správy - jaké byste v tu chvíli potřebovali informace; sám nedokážu ve všech bodech odhadnout, co je a není třeba (spoléhám na)
 
 ## Instalace
 Aplikace využívá technologie Java, Angular 2, bootstrap 3, leafletjs s OpenStreetMaps.
