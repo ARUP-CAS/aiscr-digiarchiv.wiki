@@ -1,6 +1,6 @@
 
 
-Solr: 
+Solr:  
   Solr bezi jako samostatni proces, defaultne v portu 8983. Pro spravne fungovani SOLru, ten by mel dostat tolik RAM jako je velikost indexu. V soucasne dobe 1GB. S rustem poctu dokumentu by si tenhle parametr mel zvetsovat. 
 
 Tomcat startup parametry: 
