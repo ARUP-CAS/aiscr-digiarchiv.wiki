@@ -1,40 +1,40 @@
 
 
 Solr:  
-  Solr bezi jako samostatni proces, defaultne v portu 8983. Pro spravne fungovani SOLru, ten by mel dostat tolik RAM jako je velikost indexu. V soucasne dobe 1GB. S rustem poctu dokumentu by si tenhle parametr mel zvetsovat. 
+  Solr bezi jako samostatni proces, defaultne v portu 8983. Pro spravne fungovani SOLru, ten by mel dostat tolik RAM jako je velikost indexu. V soucasne dobe 1GB. S rustem poctu dokumentu by si tenhle parametr mel zvetsovat.  
 
-Tomcat startup parametry: 
-  -Damcr_app_dir : nastavuje konfguracni adresar 
-  -Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider : tento parametr je nutno nastavit pro generovani nahledu z pdf. Zaroven musi byt nainstalovana spravna verze javy: jdk od Oracle 
-   -Xmx: pameti pridana procesu tomcatu. Nejvic vyzaduje generovani nahledu. Nektere obrazky jsou moc velke. Cim vic, tim lip. 
+Tomcat startup parametry:  
+  -Damcr_app_dir : nastavuje konfguracni adresar  
+  -Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider : tento parametr je nutno nastavit pro generovani nahledu z pdf. Zaroven musi byt nainstalovana spravna verze javy: jdk od Oracle  
+   -Xmx: pameti pridana procesu tomcatu. Nejvic vyzaduje generovani nahledu. Nektere obrazky jsou moc velke. Cim vic, tim lip.  
 
-Aplikace bezi pod tomcatem, ktery zaroven dotazuje SOLR pro ziskani dokumentu z indexu. 
-Nahledy obrazku jsou ulozene na disku, v konfiguracnim adresari. Prohlizec nema primy pristup. Aplikace je podava na zaklade prav uzivatelu.   
+Aplikace bezi pod tomcatem, ktery zaroven dotazuje SOLR pro ziskani dokumentu z indexu.  
+Nahledy obrazku jsou ulozene na disku, v konfiguracnim adresari. Prohlizec nema primy pristup. Aplikace je podava na zaklade prav uzivatelu.    
 
-Indexace: 
-Aplikace indexuje existujici databazi AMCR. Datovy model: 
+Indexace:  
+Aplikace indexuje existujici databazi AMCR. Datovy model:  
 ![](https://github.com/ARUP-CAS/arup-da-amcr/wiki/Domain_Model.png)
 
-Indexace ziska data z exportu do csv formatu.
-Indexace probehne dvoufazove: 
-  - v prvni fazi indexujeme vsechny pomocne tabulky do dvou core, relations a export. 
-  - nasledne indexujeme core dokument, kde jsou dokumenty ulozene s celou vazebnou strukturu. 
+Indexace ziska data z exportu do csv formatu.  
+Indexace probiha dvoufazove:   
+  - v prvni fazi indexujeme vsechny pomocne tabulky do dvou core, relations a export.  
+  - nasledne indexujeme core dokument, kde jsou dokumenty ulozene s celou vazebnou strukturu.  
 
-Dalsi pomocne cores: 
-  - heslar pro zobrazeni seznamu hodnot z ruznych heslaru. 
-  - translations: pro preklad heslaru. 
-  - favorites: ulozene oblibene stranky uzivatelu. 
+Dalsi pomocne cores:   
+  - heslar pro zobrazeni seznamu hodnot z ruznych heslaru.  
+  - translations: pro preklad heslaru.  
+  - favorites: ulozene oblibene stranky uzivatelu.  
 
-Dotazovani 
-  Aplikake dotazuje index ulozen v core "dokument"
+Dotazovani  
+  Aplikake dotazuje index ulozen v core "dokument"   
 
-funkce pro admina - admin v solr proc a co, admin v aplikaci, co nastavuje - AH
-Solr 
-App 
+funkce pro admina - admin v solr proc a co, admin v aplikaci, co nastavuje - AH  
+Solr   
+App   
 
 
-funkce pro uzivatele - popis aplikace pro uzivatele, druhy uzivatelu
+funkce pro uzivatele - popis aplikace pro uzivatele, druhy uzivatelu  
 
-Popis 
-Druhy uzivatelu
+Popis  
+Druhy uzivatelu   
 
