@@ -31,15 +31,174 @@ Dalsi pomocne cores:
   - translations: pro preklad heslaru.  
   - favorites: ulozene oblibene stranky uzivatelu.  
 
-Dotazovani  
-  Aplikake dotazuje index ulozen v core "dokument"   
-
-funkce pro admina - admin v solr proc a co, admin v aplikaci, co nastavuje:  
-Solr:
-  
+### Dotazovani:  
+  Aplikake dotazuje index ulozen v core "dokument". Pri fulltextovem hledani jsou nalezene dokumenty obsahujici hledani vyraz v nasledujicich polich:  
+   `
+    "akce": [
+      "ident_cely",
+      "stav",
+      "pristupnost",
+      "poznamka",
+      "okres",
+      "katastr",
+      "dalsi_katastry",
+      "vedouci_akce",
+      "organizace",
+      "organizace_ostatni",
+      "vedouci_akce_ostatni",
+      "hlavni_typ",
+      "vedlejsi_typ",
+      "datum_zahajeni_v",
+      "datum_ukonceni_v",
+      "lokalizace",
+      "ulozeni_nalezu"
+    ],
+    "dokumentacni_jednotka":[
+      "ident_cely",
+      "parent",
+      "nazev",
+      "typ",
+      "pian"
+    ],
+    
+    "externi_zdroj": [
+      "nazev",
+      "podnazev",
+      "typ_dokumentu",
+      "oznaceni",
+      "organizace",
+      "sbornik_editor",
+      "sbornik_nazev",
+      "edice_rada",
+      "casopis_denik_nazev",
+      "casopis_rocnik",
+      "datum_rd",
+      "misto",
+      "vydavatel",
+      "isbn",
+      "issn",
+      "ident_cely",
+      "sysno",
+      "paginace_titulu"
+    ],
+    
+    "extra_data": [
+      "cislo_objektu",
+      "pas",
+      "easting",
+      "northing",
+      "zachovalost",
+      "nahrada",
+      "pocet_variant_originalu",
+      "odkaz",
+      "format",
+      "vyska",
+      "sirka",
+      "meritko",
+      "zeme",
+      "region",
+      "udalost",
+      "udalost_typ",
+      "rok_od",
+      "rok_do",
+      "osoby"
+    ],
+    "komponenta": [
+      "ident_cely",
+      "obdobi",
+      "obdobi_poradi",
+      "jistota",
+      "presna_datace",
+      "areal",
+      "aktivita_sidlistni",
+      "aktivita_pohrebni",
+      "aktivita_vyrobni",
+      "aktivita_tezebni",
+      "aktivita_kultovni",
+      "aktivita_komunikace",
+      "aktivita_deponovani",
+      "aktivita_boj",
+      "aktivita_jina",
+      "aktivita_intruze",
+      "poznamka"
+    ],
+    "komponenta_dokumentu":[
+      "ident_cely",
+      "parent",
+      "poradi",
+      "obdobi",
+      "obdobi_poradi",
+      "jistota",
+      "presna_datace",
+      "areal",
+      "aktivita_sidlistni",
+      "aktivita_pohrebni",
+      "aktivita_vyrobni",
+      "aktivita_tezebni",
+      "aktivita_kultovni",
+      "aktivita_komunikace",
+      "aktivita_deponovani",
+      "aktivita_boj",
+      "aktivita_jina",
+      "aktivita_intruze",
+      "poznamka"
+    ],
+    "lokalita": [
+      "ident_cely",
+      "stav",
+      "pristupnost",
+      "okres",
+      "katastr",
+      "dalsi_katastry",
+      "typ_lokality",
+      "vedouci_akce",
+      "vedlejsi_typ",
+      "vedouci_akce_ostatni",
+      "organizace_ostatni",
+      "nazev",
+      "druh",
+      "popis",
+      "poznamka"
+    ],
+    "nalez": [
+      "druh_nalezu",
+      "specifikace",
+      "pocet",
+      "poznamka"
+    ],
+    "neident_akce":[
+      "ident_cely",
+      "stav",
+      "pristupnost",
+      "okres",
+      "katastr",
+      "vedouci",
+      "rok_zahajeni",
+      "rok_ukonceni",
+      "lokalizace",
+      "popis", 
+      "pian",
+      "poznamka"
+    ],
+    "soubor": [
+      "nazev",
+      "rozsah",
+      "mimetype",
+      "size_bytes",
+      "filepath"
+    ],
+    "pian": [
+      "ident_cely",
+      "geom",
+      "presnost",
+      "typ",
+      "centroid_e",
+      "centroid_n"
+    ]
+  `
 
    
-Aplikace:   
+## Aplikace:   
   Konfigurace  
 
 funkce pro uzivatele - popis aplikace pro uzivatele, druhy uzivatelu  
