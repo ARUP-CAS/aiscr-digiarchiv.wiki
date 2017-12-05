@@ -204,24 +204,6 @@ Dalsi pomocne cores:
       "centroid_e",
       "centroid_n"
     ]
-  `
 
-   
-## Popis aplikace:   
-Přihlášení do aplikace probíhá prostřednictvím AMCR API. Existuji následující typy uživatelů:  
-* A anonym  
-* B badatel  
-* C archeolog  
-* D archivář  
-* E administrátor  
-
-Popis vyhledávání v Digitálním archivu AMČR:  
-  - Hledani: provádí fulltextové vyhledávání v datech na základě dotazu zadaného uživatelem
-  - ROzšířené hledíni: omezuje hledaní výrazu na konkrétni zvolené pole. V dotazu lze kombinovat více polí opakováním pomocí "přidat další kriterium"  
-  - Mapa: zobrazuje PIANy nalezených dokumentů na mapě. Při vvětším počtu nálezu se mapa zobrazuje jako grafy hustoty vyskytu bodů.    
-  - Filtry: umožňuje počet vyhledaných dokumentů zůžit prostřednictvím hodnot filtrů v pravém sloupci.    
-  - Detaily:  
-  - Zobrazeni záznamu: umožňuje uživateli prohlížet zvětšené náhledy dokumentů, a take stažení připojených souborů, máli uživatel oprávnění.    
- 
    
 
