@@ -279,7 +279,6 @@ Aplikace dohledá ostatní soubory nacházející se v adresáři %APP_DIR%/i18n
 
 Pro překlad heslářů je nutné přidat ke klíči prefix "heslar". Například:
  "heslar.výzkum povrchové vrstvy":"surface layer exploration"
+> DN: Pokud vím, tak nyní neplatí (řešeno pomocí CSV souborů na FTP).
 
 Pokud nejaky klic v lokalizacnim souboru chybi, aplikace zobrazi hodnotu klice.
-
-> DN: Pokud vím, tak nyní neplatí (řešeno pomocí CSV souborů na FTP).
