@@ -15,7 +15,8 @@ nebo
   
 Externě definovaný soubor slouží pro obě části konfigurace, serverovou a klientovou. 
 
-Konfigurační soubor:
+## Konfigurační soubor:
+
 {
  "server": {},
  "client":{}
