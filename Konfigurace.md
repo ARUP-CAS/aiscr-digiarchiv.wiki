@@ -32,7 +32,7 @@ Minimalní konfigurací serverové části je uživatel a heslo do API AMCR:
                 ...
   }
 
-Rozhranní má několik editovaltelných částí, které si aplikace čte ze souborů nachazejicich se v texts konfiguračního  adresářee. Takto lze editovat nasledujuci casti:
+Rozhranní má několik editovaltelných částí, které si aplikace čte ze souborů nacházejícich se v texts konfiguračního  adresáře. Takto lze editovat následující části:
   
 * about.html: Text na hlavní stránce
 * news.html: Text s novinkami v pravé části hlavní stránky
@@ -41,15 +41,15 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 
 
 
-//Umisteni solr z pohledu aplikacniho serveru
+//Umístění Solr z pohledu aplikačního serveru
 
 "solrhost": "http://localhost:8983/solr/",
 
-//Navez collection v solru
+//Název collection v solru.
 
 	"core": "amcr/",
 
-//Nazev kolekce v solru
+//Název kolekce v solru
  
 	"exportCore": "export/",
 
@@ -60,11 +60,11 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 	"handlers" : ["select", "full"],
 
 
-// Minimalni Uzivatelska role pro spusteni indexace
+// Minimální uživatelská role pro spuštění indexace
 
   "indexSecLevel" : "E",
 
-//Konfigurace prekladu
+//Konfigurace překladu
 
 	"translations": {
 
@@ -234,7 +234,7 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 		"21": "foto"
 	},
   
-//Konfiguracni parametry pro dotazovani pre API. Pouziva se pro login
+//Konfigurační parametry pro dotazování pre API. Používá se pro login
 
 	"amcrapi": {
 		"url": "http://kryton.smartgis.cz/~smetak/isamcr-p-5-8-21/xmlrpc/0/?t=600",
@@ -274,7 +274,7 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 		"externi_odkaz"
 	],
 
-//Seznam indexovanych poli v kazde tabulce
+//Seznam indexovaných poli v každé tabulce
 
 	"indexFieldsByType":{
 		"extra_data": [
@@ -400,28 +400,28 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 
 	],
 
-//Adresar zdrojovych obrazku
+//Adresář zdrojových obázků
 
 	"imagesDir": "%HOME%/AMCR - soubory/",
 
-//Adresar pro generovanych nahledu
+//Adresář pro generovanych nahledu
 
 	"thumbsDir": "%HOME%/.amcr/thumbs/",
 
-//Velikost malych nahledu
+//Adresář malých náhledu
 
 	"thumbWidth": 100,
 	"thumbHeight": 100,
 
-//Velikost velkych nahledu
+//Adresář velkých náhledu
 
 	"mediumHeight": 1000,
 
-//Maximalni zpracovatelna velikost obrazku 
+/Zpracovatelná velikost obrázků 
 
 	"maxPixels": 5000000,
 
-//Pruhlednost vodoznaku
+//Průhlednost vodoznaku
 
   "watermark.alpha": 0.5
 }
