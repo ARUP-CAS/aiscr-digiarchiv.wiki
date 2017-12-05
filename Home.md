@@ -15,69 +15,227 @@ Digitální archiv AMČR je součástí Archeologického informačního systému
 * [Generovani nahledu](#generovani-nahledu)
 * [Lokalizace](#lokalizace)
 
-> DN: obecně doplnit - datová struktura, podmínky pro instalaci, základní informace o skladbě aplikace (jak je konstrouvaná) - představa je, že se v tom zorientuje i odborník mimo současný tým; z původní analýzy se jistě dá mnohé použít; množství informací odhadujte tak, jako byste měli vám neznámou aplikaci přebírat do správy - jaké byste v tu chvíli potřebovali informace; sám nedokážu ve všech bodech odhadnout, co je a není třeba (spoléhám na)
-
 ## Instalace
 Aplikace využívá technologie Java, Angular 2, bootstrap 3, leafletjs s OpenStreetMaps.
-
 Pro kompilaci kódu je nezbytné mít nainstalováno nodejs 4 nebo vyšší, nmp 3 nebo vyšší a angular-cli 1.0.0-beta.21
 
-> DN: nevím, zda to takto stačí, nejsou potřeba konkrétní verze? dobré by i krátké popisy, co se z daných technologií používá konkrétněji
+# Solr:  
+  Je pouzita standartni instalace SOLR (viz [Solr Tutorial](http://lucene.apache.org/solr/guide/)).
+  Do %solrhome%/server/solr kopirovat konfiguracni soubory nalezenych v adresari: [https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr](https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr)  
+
+  Solr bezi jako samostatni proces, defaultne v portu 8983. Pro spravne fungovani SOLru, ten by mel dostat tolik RAM jako je velikost indexu. V soucasne dobe 1GB. S rustem poctu dokumentu by si tenhle parametr mel zvetsovat. Pamet SOLRu pridelime pomoci startovaci skriptu parametrem -m (viz [Solr Control Script Reference](http://lucene.apache.org/solr/guide/7_1/solr-control-script-reference.html))  
+  
+
+# Tomcat:
+Aplikace bezi pod Apache Tomcat containerem ([Apache Tomcat](https://tomcat.apache.org/download-80.cgi)).
+
+Protrebujeme nasledujici startup parametry:  
+  -Damcr_app_dir : nastavuje konfguracni adresar  
+  -Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider : tento parametr je nutno nastavit pro generovani nahledu z pdf. Zaroven musi byt nainstalovana spravna verze javy: jdk od Oracle  
+   -Xmx: pameti pridana procesu tomcatu. Nejvic vyzaduje generovani nahledu. Nektere obrazky jsou moc velke. Cim vic, tim lip.  
+Tomcat provadi veskerou komunikaci se SOLRem pro ziskani dokumentu z indexu. Prohlizec nepristupuje primo k SOLRu. 
+Nahledy obrazku jsou ulozene na disku, v konfiguracnim adresari. Prohlizec nema primy pristup k nim. Aplikace je podava na zaklade prav uzivatelu.    
 
 ## Konfigurace
 Konfigurace aplikace se řídí dvěma soubory, zvášť pro serverovou a klientskou část:
+    * Klientská část: https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
+    * Serverová část: https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
 
-* Klientská část:
-https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
-
-* Serverová část:
-https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
-
-> DN: konfigurační soubory jsou popsány neúplně, každý dostupný parametr by měl obsahovat popis v dokumentaci
-
-Konfiguraci je možno upravovat externě. Výchozí umístění je %HOME%/.amcr/config.json.
-Umístění externího souboru lze změnit.
- 1. pomocí systemové proměnné. Při startu tomcat přidáním JAVA proměnné -Damcr_app_dir=adresarkdebudeconfig.json
-nebo
- 2. v nastavení context.xml aplikace.  <Parameter name="app_dir" value="/var/lib/archeo/amcr"
-         override="false"/>
-  
-Externě definovaný soubor slouží pro obě části konfigurace, serverovou a klientovou. 
-
-{
- "server": {},
- "client":{}
-}
-
-Minimalní konfigurací serverové části je uživatel a heslo do API AMCR:
-
-  "amcrapi": 
-  {
-		"url": "http://kryton.smartgis.cz/~smetak/isamcr-p-5-8-21/xmlrpc/0/?t=600",
-		"user": "",
-		"pwd": "",
-                ...
-  }
-
-Rozhranní má několik editovaltelných částí, které si aplikace čte ze souborů nachazejicich se v texts konfiguračního  adresářee. Takto lze editovat nasledujuci casti:
-  
-* about.html: Text na hlavní stránce
-* news.html: Text s novinkami v pravé části hlavní stránky
-
-Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html bude aktivní při rozhraní přepnutém do anglického jazyka.
-
+Detailní popis: https://github.com/ARUP-CAS/arup-da-amcr/wiki/Konfigurace 
 
 ## Indexace
+Aplikace indexuje existujici databazi AMCR. Datovy model:  
+![](https://github.com/ARUP-CAS/arup-da-amcr/wiki/Domain_Model.png)
+
+Indexace ziska data z exportu do csv formatu.  
+Indexace probiha dvoufazove:   
+  - v prvni fazi indexujeme vsechny pomocne tabulky do dvou core, relations a export.  
+  - nasledne indexujeme core dokument, kde jsou dokumenty ulozene s celou vazebnou strukturu.  
+
 Pro spuštění indexace slouží servlet "indexer". 
 Kompletní reindexace dat
 url_aplikace/indexer?action=FULL
 Parametrem clean můžeme předem smazat index vyhledávacího systému:
 url_aplikace/indexer?action=FULL&clean=true
 
-Pro update
-Ještě není podporováno. Bude: url_aplikace/indexer?action=UPDATE
+Dalsi pomocne cores:   
+  - heslar pro zobrazeni seznamu hodnot z ruznych heslaru.  
+  - translations: pro preklad heslaru.  
+  - favorites: ulozene oblibene stranky uzivatelu.  
 
-> DN: pokud něco zatím není, v dokumentaci neuvádět
+### Dotazovani:  
+  Aplikake dotazuje index ulozen v core "dokument". Pri fulltextovem hledani jsou nalezene dokumenty obsahujici hledani vyraz ve vsech polich tabulek. Nektere tabulky maji omezene seznam poli:  
+   `
+
+    "akce": [
+      "ident_cely",
+      "stav",
+      "pristupnost",
+      "poznamka",
+      "okres",
+      "katastr",
+      "dalsi_katastry",
+      "vedouci_akce",
+      "organizace",
+      "organizace_ostatni",
+      "vedouci_akce_ostatni",
+      "hlavni_typ",
+      "vedlejsi_typ",
+      "datum_zahajeni_v",
+      "datum_ukonceni_v",
+      "lokalizace",
+      "ulozeni_nalezu"
+    ],
+
+    "dokumentacni_jednotka":[
+      "ident_cely",
+      "parent",
+      "nazev",
+      "typ",
+      "pian"
+    ],
+    
+    "externi_zdroj": [
+      "nazev",
+      "podnazev",
+      "typ_dokumentu",
+      "oznaceni",
+      "organizace",
+      "sbornik_editor",
+      "sbornik_nazev",
+      "edice_rada",
+      "casopis_denik_nazev",
+      "casopis_rocnik",
+      "datum_rd",
+      "misto",
+      "vydavatel",
+      "isbn",
+      "issn",
+      "ident_cely",
+      "sysno",
+      "paginace_titulu"
+    ],
+    
+    "extra_data": [
+      "cislo_objektu",
+      "pas",
+      "easting",
+      "northing",
+      "zachovalost",
+      "nahrada",
+      "pocet_variant_originalu",
+      "odkaz",
+      "format",
+      "vyska",
+      "sirka",
+      "meritko",
+      "zeme",
+      "region",
+      "udalost",
+      "udalost_typ",
+      "rok_od",
+      "rok_do",
+      "osoby"
+    ],
+
+    "komponenta": [
+      "ident_cely",
+      "obdobi",
+      "obdobi_poradi",
+      "jistota",
+      "presna_datace",
+      "areal",
+      "aktivita_sidlistni",
+      "aktivita_pohrebni",
+      "aktivita_vyrobni",
+      "aktivita_tezebni",
+      "aktivita_kultovni",
+      "aktivita_komunikace",
+      "aktivita_deponovani",
+      "aktivita_boj",
+      "aktivita_jina",
+      "aktivita_intruze",
+      "poznamka"
+    ],
+
+    "komponenta_dokumentu":[
+      "ident_cely",
+      "parent",
+      "poradi",
+      "obdobi",
+      "obdobi_poradi",
+      "jistota",
+      "presna_datace",
+      "areal",
+      "aktivita_sidlistni",
+      "aktivita_pohrebni",
+      "aktivita_vyrobni",
+      "aktivita_tezebni",
+      "aktivita_kultovni",
+      "aktivita_komunikace",
+      "aktivita_deponovani",
+      "aktivita_boj",
+      "aktivita_jina",
+      "aktivita_intruze",
+      "poznamka"
+    ],
+
+    "lokalita": [
+      "ident_cely",
+      "stav",
+      "pristupnost",
+      "okres",
+      "katastr",
+      "dalsi_katastry",
+      "typ_lokality",
+      "vedouci_akce",
+      "vedlejsi_typ",
+      "vedouci_akce_ostatni",
+      "organizace_ostatni",
+      "nazev",
+      "druh",
+      "popis",
+      "poznamka"
+    ],
+
+    "nalez": [
+      "druh_nalezu",
+      "specifikace",
+      "pocet",
+      "poznamka"
+    ],
+
+    "neident_akce":[
+      "ident_cely",
+      "stav",
+      "pristupnost",
+      "okres",
+      "katastr",
+      "vedouci",
+      "rok_zahajeni",
+      "rok_ukonceni",
+      "lokalizace",
+      "popis", 
+      "pian",
+      "poznamka"
+    ],
+
+    "soubor": [
+      "nazev",
+      "rozsah",
+      "mimetype",
+      "size_bytes",
+      "filepath"
+    ],
+
+    "pian": [
+      "ident_cely",
+      "geom",
+      "presnost",
+      "typ",
+      "centroid_e",
+      "centroid_n"
+    ]
 
 ## Generovani nahledu
 
@@ -86,9 +244,9 @@ url_aplikace/indexer?action=CREATE_THUMBS
 
 Parametrem "overwrite=false" nebude generovat jiz existujici nahledy.
 
-Souboryy jsou ulozene na disku podle nazvu tak, aby rovnomerne vytvarily adresarovou strukturu. 
-Struktura se sklada z nazvu po dvou pismen ze zadu, az do tri urovni.
-Napriklad soubor "MTX200900065.pdf" bude ulozen do adresare:
+Soubory jsou uložny na disku dle názvu tak, aby rovnoměrně vytvářely adresářovou strukturu. 
+Ta se skláda z Názvu, dvě písmena od zadu, a má tři úrovně.
+Například soubor "MTX200900065.pdf" bude uložen do adresáře:
  - maly nahled: 
       .../thumbs/65/00/90/MTX200900065.pdf.jpg 
  - stredni nahledy stranek: 
