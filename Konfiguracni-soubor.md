@@ -1,3 +1,44 @@
+Konfigurace aplikace se řídí dvěma soubory, zvášť pro serverovou a klientskou část:
+
+* Klientská část:
+https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
+
+* Serverová část:
+https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
+
+Konfiguraci je možno upravovat externě. Výchozí umístění je %HOME%/.amcr/config.json.
+Umístění externího souboru lze změnit.
+ 1. pomocí systemové proměnné. Při startu tomcat přidáním JAVA proměnné -Damcr_app_dir=adresarkdebudeconfig.json
+nebo
+ 2. v nastavení context.xml aplikace.  <Parameter name="app_dir" value="/var/lib/archeo/amcr"
+         override="false"/>
+  
+Externě definovaný soubor slouží pro obě části konfigurace, serverovou a klientovou. 
+
+Konfigurační soubor:
+{
+ "server": {},
+ "client":{}
+}
+
+Minimalní konfigurací serverové části je uživatel a heslo do API AMCR:
+
+  "amcrapi": 
+  {
+		"url": "http://kryton.smartgis.cz/~smetak/isamcr-p-5-8-21/xmlrpc/0/?t=600",
+		"user": "",
+		"pwd": "",
+                ...
+  }
+
+Rozhranní má několik editovaltelných částí, které si aplikace čte ze souborů nachazejicich se v texts konfiguračního  adresářee. Takto lze editovat nasledujuci casti:
+  
+* about.html: Text na hlavní stránce
+* news.html: Text s novinkami v pravé části hlavní stránky
+
+Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html bude aktivní při rozhraní přepnutém do anglického jazyka.
+
+
 
 //Umisteni solr z pohledu aplikacniho serveru
 
