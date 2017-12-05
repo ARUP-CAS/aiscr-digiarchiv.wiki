@@ -267,12 +267,10 @@ Zaroven vytvari se soubor skipped.txt s info o vynechanych obrazkach (V adresari
 
 Po dokončení by v logu mělo být: "Generate thumbs finished. Thumbs : xxx"
 
-> DN: popis není aktuální
+> DN: popis není aktuální > AH kontrola
 
 ## Lokalizace
 Lokalizacni soubory maji JSON format. Tyto soubory jsou umistene v adresare i18n. Pro kazdy jazyk musi byt jeden soubor s nazvem xx.json, kde xx je jazykovy kod. Napriklad cs.json.
-
-> DN: popis není (resp. brzy nebude) aktuální
 
 Vychozi soubory se nachazeji ve slozce /assets/i18n webapplikace. 
 Aplikace bude hledat dalsi soubory nachazejici v adresare %APP_DIR%/i18n/ a slucovat se soubory ve waru. A to takovym zpusobem: 
@@ -283,5 +281,3 @@ Pro preklad heslaru je nutne pridat ke klice prefix "heslar". Napriklad:
  "heslar.výzkum povrchové vrstvy":"surface layer exploration"
 
 Pokud nejaky klic v lokalizacnim souboru chybi, aplikace zobrazi hodnotu klice.
-
-> DN: dále mi chybí alespoň bazální popis fungování - co k čemu v rozhraní slouží, kde bere data a jak pracuje; jaká jsou případná omezení
