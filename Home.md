@@ -281,3 +281,5 @@ Pro překlad heslářů je nutné přidat ke klíči prefix "heslar". Napříkla
  "heslar.výzkum povrchové vrstvy":"surface layer exploration"
 
 Pokud nejaky klic v lokalizacnim souboru chybi, aplikace zobrazi hodnotu klice.
+
+> DN: Pokud vím, tak nyní neplatí (řešeno pomocí CSV souborů na FTP).
