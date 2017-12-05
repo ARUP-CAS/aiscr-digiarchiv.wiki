@@ -15,6 +15,7 @@ Popis vyhledávání v Digitálním archivu AMČR:
 
 Výsledky vyhledávání je možné zobrazit formou výsledků vyhledávání nebo formou mapy. V obou případech poskytuje aplikace možnost přepnout zobrazení
   - Filtry: umožňuje počet vyhledaných dokumentů zůžit prostřednictvím hodnot filtrů v levém sloupci. Hodnoty jednotlivých filtrů se rozbalují. Výsledky lze také filtrovat sliderem časového období nad seznamem výsledků
-  -  Řazení výlsledků : uspořádá nalezený seznam
-  - Zobrazeni záznamu: umožňuje uživateli prohlížet zvětšené náhledy dokumentů, a take stažení připojených souborů, máli uživatel oprávnění.    
+  - Řazení výlsledků : uspořádá nalezený seznam. 
+  - Možnosti jsou Řádky s náhledy, řádky bez náhledů, Sloupce
+  - Zobrazeni záznamu: umožňuje uživateli prohlížet zvětšené náhledy dokumentů, a take stažení připojených souborů, máli uživatel oprávnění. Detailní zobrazení také vypisuje další dostupná metadata, umožňuje tisk a kopírování persitentního identifikátoru.
  
