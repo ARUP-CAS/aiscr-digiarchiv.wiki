@@ -29,26 +29,26 @@ Aplikace běží pod Apache Tomcat containerem ([Apache Tomcat](https://tomcat.a
 
 Potřebuje zadání následujících startup parametrů:  
   -Damcr_app_dir : nastavuje konfgurační adresář  
-  -Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider : tento parametr je nutno nastavit pro generování náhledu z pdf. Zaroven musi byt nainstalovana spravna verze javy: jdk od Oracle  
-   -Xmx: pameti pridana procesu tomcatu. Nejvic vyzaduje generovani nahledu. Nektere obrazky jsou moc velke. Cim vic, tim lip.  
-Tomcat provadi veskerou komunikaci se SOLRem pro ziskani dokumentu z indexu. Prohlizec nepristupuje primo k SOLRu. 
-Nahledy obrazku jsou ulozene na disku, v konfiguracnim adresari. Prohlizec nema primy pristup k nim. Aplikace je podava na zaklade prav uzivatelu.    
+  -Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider : tento parametr je nutno nastavit pro generování náhledu z pdf. Zároveň musí být nainstalována správna verze javy: jdk od Oracle  
+   -Xmx: pamět přidána procesu tomcatu. Nejvíce paměti vyžaduje generování nahledu. Čim vice, tim lépe - některé soubory jsou velké.  
+Tomcat provádí veškerou komunikaci se SOLRem pro získání dokumentu z indexu. Prohlížeč nepřistupuje přimo k SOLRu. 
+Náhledy obrázku jsou uložené na disku, v adresáři. Prohlížeč k nim nemá přímý přístup. Aplikace je podává na základě práv uživatelů.    
 
 ## Konfigurace
 Konfigurace aplikace se řídí dvěma soubory, zvášť pro serverovou a klientskou část:
     * Klientská část: https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
     * Serverová část: https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
 
-Detailní popis: https://github.com/ARUP-CAS/arup-da-amcr/wiki/Konfigurace 
+Detailní popis je na : https://github.com/ARUP-CAS/arup-da-amcr/wiki/Konfigurace 
 
 ## Indexace
-Aplikace indexuje existujici databazi AMCR. Datovy model:  
+Aplikace indexuje existující databázi AMČR. Datovy model:  
 ![](https://github.com/ARUP-CAS/arup-da-amcr/wiki/Domain_Model.png)
 
-Indexace ziska data z exportu do csv formatu.  
-Indexace probiha dvoufazove:   
-  - v prvni fazi indexujeme vsechny pomocne tabulky do dvou core, relations a export.  
-  - nasledne indexujeme core dokument, kde jsou dokumenty ulozene s celou vazebnou strukturu.  
+Indexace ziskává data z exportu do csv formatu.  
+Indexace probíhá dvoufázově:   
+  - v prvni fazi se indexují všechny pomocné tabulky do dvou core, relations a export.  
+  - následně se indexuje core dokument, kde jsou dokumenty uložené s celou vazebnou strukturou.  
 
 Pro spuštění indexace slouží servlet "indexer". 
 Kompletní reindexace dat
@@ -56,13 +56,13 @@ url_aplikace/indexer?action=FULL
 Parametrem clean můžeme předem smazat index vyhledávacího systému:
 url_aplikace/indexer?action=FULL&clean=true
 
-Dalsi pomocne cores:   
-  - heslar pro zobrazeni seznamu hodnot z ruznych heslaru.  
-  - translations: pro preklad heslaru.  
-  - favorites: ulozene oblibene stranky uzivatelu.  
+Další pomocná cores:   
+  - heslář pro zobrazení seznamu hodnot z ruzných heslářů.  
+  - translations: pro překlad heslářů.  
+  - favorites: uložené oblíbené stránky uživatelů.  
 
-### Dotazovani:  
-  Aplikake dotazuje index ulozen v core "dokument". Pri fulltextovem hledani jsou nalezene dokumenty obsahujici hledani vyraz ve vsech polich tabulek. Nektere tabulky maji omezene seznam poli:  
+### Dotazování:  
+  Aplikace odesílá doatzy na index uložený v core "dokument". Při fulltextovém hledáni jsou nalezené dokumenty obsahující hledaný výraz ve všech polích tabulek. Některé tabulky mají omezený seznam polí:  
    `
 
     "akce": [
@@ -235,47 +235,47 @@ Dalsi pomocne cores:
       "centroid_n"
     ]
 
-## Generovani nahledu
+## Generování náhledu
 
-Spusteni procesu:
+Spuštění procesu:
 url_aplikace/indexer?action=CREATE_THUMBS 
 
-Parametrem "overwrite=false" nebude generovat jiz existujici nahledy.
+Parametrem "overwrite=false" nebude generovat jiz existující náhledy.
 
-Soubory jsou uložny na disku dle názvu tak, aby rovnoměrně vytvářely adresářovou strukturu. 
-Ta se skláda z Názvu, dvě písmena od zadu, a má tři úrovně.
+Soubory jsou uloženy na disku dle názvu tak, aby rovnoměrně vytvářely adresářovou strukturu. 
+Ta se skláda ze dvou písmen názvu od zadu, a má tři úrovně.
 Například soubor "MTX200900065.pdf" bude uložen do adresáře:
- - maly nahled: 
+ - malý nahled: 
       .../thumbs/65/00/90/MTX200900065.pdf.jpg 
- - stredni nahledy stranek: 
+ - střední náhledy stránek: 
       .../thumbs/65/00/90/MTX200900065.pdf/0.jpg 
       .../thumbs/65/00/90/MTX200900065.pdf/1.jpg 
       ...
 
 
-Pri generovani nahledu muze dojit k OutOfMemory. To lze omezit konfiguracnim parametrem
+Při generování náhledu může dojít k OutOfMemory chybě. To lze omezit konfiguračním parametrem
 
 "maxPixels": 5000000.
 
-Jako dusledek tohoto nastaveni, obrazky s celkem poctem pixelu (sirka x vyska) vetsi ne 500000 budou preskocene, a v logu tomcatu objevi se WARNING:
+Jako důsledek tohoto nastavení, obrázky s celkovým počtem pixelů (šiřka x výška) větším než 500000 budou preskočeny, a v logu tomcatu objevi se WARNING:
 
   "skipping page 3 in file xxx"
 
-Zaroven vytvari se soubor skipped.txt s info o vynechanych obrazkach (V adresari /var/lib/archeo/amcr/thumbs)
+Zároveň se vytváří se soubor skipped.txt s info o vynechaných obrázkách (V adresari /var/lib/archeo/amcr/thumbs)
 
 Po dokončení by v logu mělo být: "Generate thumbs finished. Thumbs : xxx"
 
 > DN: popis není aktuální > AH kontrola
 
 ## Lokalizace
-Lokalizacni soubory maji JSON format. Tyto soubory jsou umistene v adresare i18n. Pro kazdy jazyk musi byt jeden soubor s nazvem xx.json, kde xx je jazykovy kod. Napriklad cs.json.
+Lokalizační soubory mají JSON format. Tyto soubory jsou umístěné v adresáři i18n. Pro každý jazyk musí být samostatný soubor s názvem xx.json, kde xx je jazykový kód. Například cs.json.
 
-Vychozi soubory se nachazeji ve slozce /assets/i18n webapplikace. 
-Aplikace bude hledat dalsi soubory nachazejici v adresare %APP_DIR%/i18n/ a slucovat se soubory ve waru. A to takovym zpusobem: 
- - Jestli danni klic existuje ve vychozim souboru, bude prepsan
- - Pokud klic neexistuje, bude pridan
+Výchozí soubory se nacházejí ve složce /assets/i18n webapplikace. 
+Aplikace dohledá ostatní soubory nacházející se v adresáři %APP_DIR%/i18n/ a sloučí se soubory ve waru. A to následujícím způsobem: 
+ - Pokud danný klíč existuje ve výchozím souboru, bude přepsán
+ - Pokud klic neexistuje, bude přidán
 
-Pro preklad heslaru je nutne pridat ke klice prefix "heslar". Napriklad:
+Pro překlad heslářů je nutné přidat ke klíči prefix "heslar". Například:
  "heslar.výzkum povrchové vrstvy":"surface layer exploration"
 
 Pokud nejaky klic v lokalizacnim souboru chybi, aplikace zobrazi hodnotu klice.
