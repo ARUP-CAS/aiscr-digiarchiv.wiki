@@ -45,6 +45,8 @@ Detailní popis je na : https://github.com/ARUP-CAS/arup-da-amcr/wiki/Konfigurac
 Aplikace indexuje existující databázi AMČR. Datovy model:  
 ![](https://github.com/ARUP-CAS/arup-da-amcr/wiki/Domain_Model.png)
 
+> DN: nemáme nějakou kvalitnější verzi obrázku? Na tomto není nic k přečtení
+
 Indexace ziskává data z exportu do csv formatu.  
 Indexace probíhá dvoufázově:   
   - v prvni fazi se indexují všechny pomocné tabulky do dvou core, relations a export.  
