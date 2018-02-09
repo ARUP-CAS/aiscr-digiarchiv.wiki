@@ -236,6 +236,18 @@ Další pomocná cores:
       "centroid_n"
     ]
 
+## Servlety a jejich popis
+* '''InitServlet''' - interní servlet, nastavuje cesty
+* '''IndexerServlet''' - indexer se stará o získávání dat z AMČR API a o indexaci do SOLR
+* '''ImageServlet''' a '''PdfServlet''' - poskytují náhledy souborů. Soubory nejsou přímo přístupné pro prohlížeč. Servlety testují zda uživatel má práva získat soubor, pokud ano tak ho poskytnou
+* '''StaticServlet''' - interní servlert mapuje adresy URL. Zachytává adresy URL
+* '''SearchServlet''' - dává výsledky hledání ze SOLR, SOLR není dostupný zvenčí
+* '''ConfigServlet''' - mergovanání konfigurací viz kapitola konfigurace, klient nemá přístup do konfigurace. Konfigurace pro serverovou i klientskou část.
+* '''I18nServlet''' - servlet starající se o lokalizace
+* '''LoginServlet''' - provádí přihlášení proti API AMČR a ukládá tato do session
+* '''FavoritesServlet''' - ukládá a vrací obsah oblíbených. Dostupné pro registrované
+* '''TextsServlet''' - servlet slouží k ukládání a vracení editovatelných součástí homepage
+
 ## Generování náhledu
 
 Spuštění procesu:
