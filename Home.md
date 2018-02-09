@@ -310,7 +310,5 @@ ktere odpovidaji obsah heslaru:
  - heslar: zeme, heslo: Česká republika, a obsah pole cs: Česká republika 
  - heslar: areal_druha, heslo: polní opevnění, a obsah pole cs: polní opevnění 
 
- "heslar.výzkum povrchové vrstvy":"surface layer exploration"
-> DN: Pokud vím, tak nyní neplatí (řešeno pomocí CSV souborů na FTP).
 
 Pokud nejaky klic v lokalizacnim souboru chybi, aplikace zobrazi hodnotu klice.
