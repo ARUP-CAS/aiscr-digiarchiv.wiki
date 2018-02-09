@@ -19,10 +19,10 @@ Aplikace využívá technologie Java, Angular 2, bootstrap 3, leafletjs s OpenSt
 Pro kompilaci kódu je nezbytné mít nainstalováno nodejs 4 nebo vyšší, nmp 3 nebo vyšší a angular-cli 1.0.0-beta.21
 
 # Solr:  
-  Je použita standartní instalace SOLR (viz [Solr Tutorial](http://lucene.apache.org/solr/guide/)).
-  Do %solrhome%/server/solr kopirovat konfigurační soubory nalezených v adresáři: [https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr](https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr)  
+  Je použita standardní instalace SOLR (viz [Solr Tutorial](http://lucene.apache.org/solr/guide/)).
+  Do %solrhome%/server/solr kopírovat konfigurační soubory nalezené v adresáři: [https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr](https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr)  
 
-  Solr běží jako samostatný proces, defaultně v portu 8983. Pro spravné fungovaní by měl mít RAM stejné velikosti, jako je velikost indexu. V současné době 1GB. S růstem počtu dokumentů by se paměť měla navyšovat. Pamět SOLRu přidělíme  pomoci startovacího skriptu parametrem -m (viz [Solr Control Script Reference](http://lucene.apache.org/solr/guide/7_1/solr-control-script-reference.html))  
+  Solr běží jako samostatný proces, defaultně v portu 8983. Pro spravné fungování by měl mít RAM stejné velikosti, jako je velikost indexu. V současné době 1GB. S růstem počtu dokumentů by se paměť měla navyšovat. Pamět SOLRu přidělíme  pomoci startovacího skriptu parametrem -m (viz [Solr Control Script Reference](http://lucene.apache.org/solr/guide/7_1/solr-control-script-reference.html))  
 
 # Tomcat:
 Aplikace běží pod Apache Tomcat containerem ([Apache Tomcat](https://tomcat.apache.org/download-80.cgi)).
