@@ -22,7 +22,7 @@ Pro kompilaci kódu je nezbytné mít nainstalováno nodejs 4 nebo vyšší, nmp
   Je použita standardní instalace SOLR (viz [Solr Tutorial](http://lucene.apache.org/solr/guide/)).
   Do %solrhome%/server/solr kopírovat konfigurační soubory nalezené v adresáři: [https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr](https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr)  
 
-  Solr běží jako samostatný proces, defaultně v portu 8983. Pro spravné fungování by měl mít RAM stejné velikosti, jako je velikost indexu. V současné době 1GB. S růstem počtu dokumentů by se paměť měla navyšovat. Pamět SOLRu přidělíme  pomoci startovacího skriptu parametrem -m (viz [Solr Control Script Reference](http://lucene.apache.org/solr/guide/7_1/solr-control-script-reference.html))  
+  Solr běží jako samostatný proces, defaultně v portu 8983. Pro spravné fungování by měl mít RAM stejné velikosti, jako je velikost indexu. V současné době 1GB. S růstem počtu dokumentů by se paměť měla navyšovat. Pamět SOLRu přidělíme  pomoci startovacího skriptu parametrem -m (viz [Solr Control Script Reference](http://lucene.apache.org/solr/guide/7_1/solr-control-script-reference.html)). Velikost paměti lze nastavit také v souboru s konfigurací, např. v bin/solr.in.sh, proměnná SOLR_HEAP. 
 
 # Tomcat:
 Aplikace běží pod Apache Tomcat containerem ([Apache Tomcat](https://tomcat.apache.org/download-80.cgi)).
