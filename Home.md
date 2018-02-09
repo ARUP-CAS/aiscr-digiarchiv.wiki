@@ -291,7 +291,16 @@ Aplikace dohledá ostatní soubory nacházející se v adresáři %APP_DIR%/i18n
  - Pokud danný klíč existuje ve výchozím souboru, bude přepsán
  - Pokud klic neexistuje, bude přidán
 
-Pro překlad heslářů je nutné přidat ke klíči prefix "heslar". Například:
+Pro překlad heslářů je pouzivan jiny pristup.
+V konfiguracnim adresari mame slozku "thesauri", ktery obsahuje seznam prelozenych heslaru jako .csv soubory.
+Tyto soubory se indexujou do solr core translations. Kazdy zaznam ma nasledujici pole:
+id
+heslar
+pole
+heslo
+cs
+en
+ 
  "heslar.výzkum povrchové vrstvy":"surface layer exploration"
 > DN: Pokud vím, tak nyní neplatí (řešeno pomocí CSV souborů na FTP).
 
