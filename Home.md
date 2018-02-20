@@ -27,7 +27,28 @@ Pro kompilaci kódu je nezbytné mít nainstalováno nodejs 4 nebo vyšší, nmp
 # Thumbs Generator
 Thumbs Generator je samostatná aplikace pro vytváření náhledů. Důvodem vyčlenění této funkcionality do samostatného procesu byly problémy při zpracování některých dokumentů (PDF s obrobvským množstvím vrstev, ...). Popis parametrů programu a příklady použití jsou v souboru ThumbnailsGenerator/readme.txt.
 
+Soubory jsou uloženy na disku dle názvu tak, aby rovnoměrně vytvářely adresářovou strukturu. 
+Ta se skláda ze dvou písmen názvu od zadu, a má tři úrovně.
+Například soubor "MTX200900065.pdf" bude uložen do adresáře:
+ - malý nahled: 
+      .../thumbs/65/00/90/MTX200900065.pdf.jpg 
+ - střední náhledy stránek: 
+      .../thumbs/65/00/90/MTX200900065.pdf/0.jpg 
+      .../thumbs/65/00/90/MTX200900065.pdf/1.jpg 
+
+## Konfigurace
 Aplikace načítá serverovou část konfigurace, která je společná s aplikací pod Tomcatem.
+Při generování náhledu může dojít k OutOfMemory chybě. To lze omezit konfiguračním parametrem
+
+"maxPixels": 5000000.
+
+Jako důsledek tohoto nastavení, obrázky s celkovým počtem pixelů (šiřka x výška) větším než 500000 budou preskočeny, a na výstupu aplikace se objevi se WARNING:
+
+  "skipping page 3 in file xxx"
+
+Po dokončení aplikace vypíše: "Generate thumbs finished. Files processed ..." a další doplňující informace
+
+
 
 # Tomcat:
 Aplikace běží pod Apache Tomcat containerem ([Apache Tomcat](https://tomcat.apache.org/download-80.cgi)).
