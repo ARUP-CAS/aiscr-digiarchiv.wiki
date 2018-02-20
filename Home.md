@@ -24,7 +24,7 @@ Pro kompilaci kódu je nezbytné mít nainstalováno nodejs 4 nebo vyšší, nmp
 
   Solr běží jako samostatný proces, defaultně v portu 8983. Pro spravné fungování by měl mít RAM stejné velikosti, jako je velikost indexu. V současné době 1GB. S růstem počtu dokumentů by se paměť měla navyšovat. Pamět SOLRu přidělíme  pomoci startovacího skriptu parametrem -m (viz [Solr Control Script Reference](http://lucene.apache.org/solr/guide/7_1/solr-control-script-reference.html)). Velikost paměti lze nastavit také v souboru s konfigurací, např. v bin/solr.in.sh, proměnná SOLR_HEAP. 
 
-# Thumbs Generator
+# Thumbs Generator:
 Thumbs Generator je samostatná aplikace pro vytváření náhledů. Důvodem vyčlenění této funkcionality do samostatného procesu byly problémy při zpracování některých dokumentů (PDF s obrobvským množstvím vrstev, ...). Popis parametrů programu a příklady použití jsou v souboru ThumbnailsGenerator/readme.txt.
 
 Soubory jsou uloženy na disku dle názvu tak, aby rovnoměrně vytvářely adresářovou strukturu. 
