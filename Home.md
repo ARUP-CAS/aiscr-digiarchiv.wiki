@@ -251,38 +251,6 @@ Další pomocná cores:
 * '''FavoritesServlet''' - ukládá a vrací obsah oblíbených. Dostupné pro registrované
 * '''TextsServlet''' - servlet slouží k ukládání a vracení editovatelných součástí homepage
 
-## Generování náhledu
-
-Spuštění procesu:
-url_aplikace/indexer?action=CREATE_THUMBS 
-
-Parametrem "overwrite=false" nebude generovat jiz existující náhledy.
-
-Soubory jsou uloženy na disku dle názvu tak, aby rovnoměrně vytvářely adresářovou strukturu. 
-Ta se skláda ze dvou písmen názvu od zadu, a má tři úrovně.
-Například soubor "MTX200900065.pdf" bude uložen do adresáře:
- - malý nahled: 
-      .../thumbs/65/00/90/MTX200900065.pdf.jpg 
- - střední náhledy stránek: 
-      .../thumbs/65/00/90/MTX200900065.pdf/0.jpg 
-      .../thumbs/65/00/90/MTX200900065.pdf/1.jpg 
-      ...
-
-
-Při generování náhledu může dojít k OutOfMemory chybě. To lze omezit konfiguračním parametrem
-
-"maxPixels": 5000000.
-
-Jako důsledek tohoto nastavení, obrázky s celkovým počtem pixelů (šiřka x výška) větším než 500000 budou preskočeny, a v logu tomcatu objevi se WARNING:
-
-  "skipping page 3 in file xxx"
-
-Zároveň se vytváří se soubor skipped.txt s info o vynechaných obrázkách (V adresari /var/lib/archeo/amcr/thumbs)
-
-Po dokončení by v logu mělo být: "Generate thumbs finished. Thumbs : xxx"
-
-> DN: popis není aktuální > AH kontrola
-
 ## Lokalizace
 Lokalizační soubory mají JSON format. Tyto soubory jsou umístěné v adresáři i18n. Pro každý jazyk musí být samostatný soubor s názvem xx.json, kde xx je jazykový kód. Například cs.json.
 
