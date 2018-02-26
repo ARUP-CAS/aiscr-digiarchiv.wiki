@@ -281,11 +281,11 @@ Lokalizační soubory mají JSON format. Tyto soubory jsou umístěné v adresá
 Výchozí soubory se nacházejí ve složce /assets/i18n webapplikace. 
 Aplikace dohledá ostatní soubory nacházející se v adresáři %APP_DIR%/i18n/ a sloučí se soubory ve waru. A to následujícím způsobem: 
  - Pokud danný klíč existuje ve výchozím souboru, bude přepsán
- - Pokud klic neexistuje, bude přidán
+ - Pokud klíč neexistuje, bude přidán
 
-Pro překlad heslářů je pouzivan jiny pristup.
-V konfiguracnim adresari mame slozku "thesauri", ktery obsahuje seznam prelozenych heslaru jako .csv soubory.
-Tyto soubory se indexujou do solr core translations. Kazdy zaznam ma nasledujici pole: 
+Pro překlad heslářů je používán jiný přístup.
+V konfiguračním adresáři máme složku "thesauri", která obsahuje seznam přeložených heslářů jako .csv soubory.
+Tyto soubory se indexují do Solr core translations. Každý záznam má následující pole: 
  - id 
  - heslar 
  - pole 
@@ -293,14 +293,14 @@ Tyto soubory se indexujou do solr core translations. Kazdy zaznam ma nasledujici
  - cs 
  - en 
 
-Pri volani /assets/i18n/cs.json, servlet I18n vrati json, jde jsou zmergovane vychozi json soubory a saznamy v solr core translations. Napriklad uvidime: 
+Při volání /assets/i18n/cs.json, servlet I18n vrátí json, jde jsou zmergovane výchozí json soubory a záznamy v Solr core translations. Například uvidíme: 
 
   - "zeme_Česká republika": "Česká republika", 
   - "areal_druha_polní opevnění": "polní opevnění", 
 
-ktere odpovidaji obsah heslaru: 
+které odpovídají obsah heslářů: 
  - heslar: zeme, heslo: Česká republika, a obsah pole cs: Česká republika 
  - heslar: areal_druha, heslo: polní opevnění, a obsah pole cs: polní opevnění 
 
 
-Pokud nejaky klic v lokalizacnim souboru chybi, aplikace zobrazi hodnotu klice.
+Pokud nějaký klíč v lokalizačním souboru chybí, aplikace zobrazí hodnotu klíče.
