@@ -22,7 +22,7 @@ Pro kompilaci kódu je nezbytné mít nainstalováno nodejs 4 nebo vyšší, nmp
   Je použita standardní instalace SOLR (viz [Solr Tutorial](http://lucene.apache.org/solr/guide/)).
   Do %solrhome%/server/solr kopírovat konfigurační soubory nalezené v adresáři: [https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr](https://github.com/ARUP-CAS/arup-da-amcr/tree/master/solr)  
 
-  Solr běží jako samostatný proces, defaultně v portu 8983. Pro spravné fungování by měl mít RAM stejné velikosti, jako je velikost indexu. V současné době 1GB. S růstem počtu dokumentů by se paměť měla navyšovat. Pamět SOLRu přidělíme  pomoci startovacího skriptu parametrem -m (viz [Solr Control Script Reference](http://lucene.apache.org/solr/guide/7_1/solr-control-script-reference.html)). Velikost paměti lze nastavit také v souboru s konfigurací, např. v bin/solr.in.sh, proměnná SOLR_HEAP. 
+  Solr běží jako samostatný proces, defaultně na portu 8983. Pro spravné fungování by měl mít RAM stejné velikosti, jako je velikost indexu. V současné době 1GB. S růstem počtu dokumentů by se paměť měla navyšovat. Pamět SOLRu přidělíme  pomoci startovacího skriptu parametrem -m (viz [Solr Control Script Reference](http://lucene.apache.org/solr/guide/7_1/solr-control-script-reference.html)). Velikost paměti lze nastavit také v souboru s konfigurací, např. v bin/solr.in.sh, proměnná SOLR_HEAP. 
 
 # Thumbs Generator:
 Thumbs Generator je samostatná aplikace pro vytváření náhledů. Důvodem vyčlenění této funkcionality do samostatného procesu byly problémy při zpracování některých dokumentů (PDF s obrobvským množstvím vrstev, ...). Popis parametrů programu a příklady použití jsou v souboru ThumbnailsGenerator/readme.txt.
@@ -54,9 +54,10 @@ Po dokončení aplikace vypíše: "Generate thumbs finished. Files processed ...
 Aplikace běží pod Apache Tomcat containerem ([Apache Tomcat](https://tomcat.apache.org/download-80.cgi)).
 
 Potřebuje zadání následujících startup parametrů:  
-  -Damcr_app_dir : nastavuje konfgurační adresář  
+  -Damcr_app_dir : nastavuje konfigurační adresář  
   -Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider : tento parametr je nutno nastavit pro generování náhledu z pdf. Zároveň musí být nainstalována správna verze javy: jdk od Oracle  
-   -Xmx: pamět přidána procesu tomcatu. Nejvíce paměti vyžaduje generování nahledu. Čim vice, tim lépe - některé soubory jsou velké.  
+   -Xmx: pamět přidan8 procesu tomcatu. 
+
 Tomcat provádí veškerou komunikaci se SOLRem pro získání dokumentu z indexu. Prohlížeč nepřistupuje přimo k SOLRu. 
 Náhledy obrázku jsou uložené na disku, v adresáři. Prohlížeč k nim nemá přímý přístup. Aplikace je podává na základě práv uživatelů.    
 
