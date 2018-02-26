@@ -13,7 +13,7 @@ nebo
  2. v nastavení context.xml aplikace.  <Parameter name="app_dir" value="/var/lib/archeo/amcr"
          override="false"/>
   
-Externě definovaný soubor slouží pro obě části konfigurace, serverovou a klientovou. 
+Externě definovaný soubor slouží pro obě části konfigurace, serverovou a klientskou. 
 
 ## Konfigurační soubor:
 
