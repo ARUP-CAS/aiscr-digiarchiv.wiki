@@ -1,12 +1,13 @@
-## Popis aplikace:   
-Přihlášení do aplikace probíhá prostřednictvím AMCR API. 
+## Uživatelské účty v aplikaci:   
 
-Existuji následující typy uživatelů:  
+Přihlášení do aplikace probíhá prostřednictvím AMCR API. Existuji následující typy uživatelů:  
 * A anonym  
 * B badatel  
 * C archeolog  
 * D archivář  
 * E administrátor  
+
+## Popis klientské části aplikace:   
 
 Popis vyhledávání v Digitálním archivu AMČR:  
   - Hledání: provádí se fulltextové vyhledávání v datech na základě dotazu zadaného uživatelem. Dotaz je zadáván do pole "Zadejte dotaz pro vyhledávání v dokumentech".
