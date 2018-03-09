@@ -309,8 +309,8 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 			"dalsi_katastry","nazev","druh","popis","poznamka"],
 		"soubor": ["nazev","rozsah","mimetype","size_bytes","filepath"],
 		"komponenta":["ident_cely","obdobi","jistota","presna_datace","areal",
-			"aktivita_sidlistni","aktivita_pohrebni","aktivita_vyrobni","aktivita_tezebni","aktivita_kultovni",
-			"aktivita_komunikace","aktivita_deponovani","aktivita_boj","aktivita_jina","aktivita_intruze","poznamka"],
+			 "aktivita_sidlistni","aktivita_pohrebni","aktivita_vyrobni","aktivita_tezebni","aktivita_kultovni",
+			 "aktivita_komunikace","aktivita_deponovani","aktivita_boj","aktivita_jina","aktivita_intruze","poznamka"],
 		"nalez":["typ_nalezu","kategorie","druh_nalezu","specifikace","pocet","poznamka"],
 		"pian":["ident_cely","geom","presnost","typ","centroid_e","centroid_n"]
 	},
