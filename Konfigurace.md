@@ -424,4 +424,4 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 //Průhlednost vodoznaku
 
   "watermark.alpha": 0.5
-}
+
