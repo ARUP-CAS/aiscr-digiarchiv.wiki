@@ -62,7 +62,7 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 
 // Minimální uživatelská role pro spuštění indexace
 
-  "indexSecLevel" : "E",
+	"indexSecLevel" : "E",
 
 //Konfigurace překladu
 
