@@ -327,19 +327,23 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 	},
 
 //Zvláštní typy relací pro prohledávání
-	`"csvExcludeRelations":[`
-	  `"foto osobní",`
-	  `"foto události",`
-	  `"foto objektu",`
-	  `"foto předmětu",`
-	  `"foto mikro",`
-	  `"foto konzervace",`
-	  `"plán objektu"`
-	`],`
+
+	"csvExcludeRelations":[
+	  "foto osobní",
+	  "foto události",
+	  "foto objektu",
+	  "foto předmětu",
+	  "foto mikro",
+	  "foto konzervace",
+	  "plán objektu"`
+	],
 
 //Zobrazované akce a lokality podle stavu
-	`"csvStavyAkce":["0", "4","5","8"],`
-	`"csvStavyLokalita":["1","3"],`
+
+	"csvStavyAkce":["0", "4","5","8"],
+	"csvStavyLokalita":["1","3"],
+
+//Hesláře
 
 	"heslare":[
     "organizace",
