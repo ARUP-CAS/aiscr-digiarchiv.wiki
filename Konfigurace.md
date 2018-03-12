@@ -43,7 +43,7 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 
 //Umístění Solr z pohledu aplikačního serveru
 
-"solrhost": "http://localhost:8983/solr/",
+	"solrhost": "http://localhost:8983/solr/",
 
 //Název collection v solru.
 
