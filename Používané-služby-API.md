@@ -1,4 +1,4 @@
-Aplikace pouziva nasledujici funckce pro komunikukace s AMCR API: 
+Aplikace používá nasledující funckce pro komunikace s AMCR API: 
 
  - get_sid
  - login
@@ -6,6 +6,6 @@ Aplikace pouziva nasledujici funckce pro komunikukace s AMCR API:
 
  - Pro indexace: get_list. 
 
-Zaroven pouzivame export api ve forme: 
+Současně používá export api ve formě: 
  http://api.archeologickamapa.cz/export_api/0/?do=TABLENAME&key=XXX
  
