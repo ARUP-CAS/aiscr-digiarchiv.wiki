@@ -1,10 +1,10 @@
 Konfigurace aplikace se řídí dvěma soubory, zvášť pro serverovou a klientskou část:
 
 * Klientská část:
-https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
+https://github.com/ARUP-CAS/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
 
 * Serverová část:
-https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
+https://github.com/ARUP-CAS/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
 
 Konfiguraci je možno upravovat externě. Výchozí umístění je %HOME%/.amcr/config.json.
 Umístění externího souboru lze změnit.
