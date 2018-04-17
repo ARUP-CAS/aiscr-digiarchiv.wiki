@@ -63,8 +63,8 @@ Náhledy obrázku jsou uložené na disku, v adresáři. Prohlížeč k nim nem�
 
 ## Konfigurace
 Konfigurace aplikace se řídí dvěma soubory, zvášť pro serverovou a klientskou část:
-    * Klientská část: https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
-    * Serverová část: https://github.com/incad/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
+    * Klientská část: https://github.com/ARUP-CAS/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
+    * Serverová část: https://github.com/ARUP-CAS/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
 
 Detailní popis je na : https://github.com/ARUP-CAS/arup-da-amcr/wiki/Konfigurace 
 
