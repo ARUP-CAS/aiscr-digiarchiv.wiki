@@ -1,3 +1,31 @@
+# Konfigurace
+O načítání konfigurace se stará ConfigServlet. Tento načte výchozí konfiguraci, jak je uchystána po buildu aplikace a následně do této výchozí konfigurace promítne uživatelskou konfiguraci, která leží mimo strukturu aplikace. Toto servlet dělá jak pro klientskou, tak pro serverovou část.
+
+## Klientská část
+Klientská část obsahující výchozí hodnoty je v souboru assets/config.json. Zde jsou zkonfigurovány parametry, který používá JavaScript pro zobrazení, např. překlady, facety, počty řádků. Aplikace se z prohlížeče dotáže na tento soubor. Tato konfigurace je výchozí a mění se s buildem aplikace. Konfigurační soubor v repozitáři:
+https://github.com/ARUP-CAS/arup-da-amcr/blob/master/searchapp/src/main/ngClient/src/assets/config.json
+
+## Serverová část
+V souboru WEB-INF/classes/cz/incad/arup/searchapp/server_config.json je serverová část konfigurace. Zde jsou zkonfigurovány parametry připojení do API AMČR, parametry spojení se Apache Solr, překlady, parametry pro zpracování zdrojových dokumentů, parametry uživatelů, indexace, cesty a ostatní. Konfigurační soubor v repozitáři:
+https://github.com/ARUP-CAS/arup-da-amcr/blob/master/searchapp/src/main/resources/cz/incad/arup/searchapp/server_config.json
+
+## Společná uživatelská část
+Veškeré uživatelské změny konfigurace je potřeba dělat mimo root aplikace v souboru  %HOME%/.amcr/config.json. Tento obsahuje uživatelskou konfiguraci pro klientskou (sekce "client":{ ... } ) i serverovou (sekce "server":{ ... }) část aplikace. Soubor obsahuje i přístupy a různá ostatní nastavení. Hodnoty zde uvedené přepíší výchozí hodnoty z výchozích konfiguračních souborů. Umístění této externí konfigurace lze změnit:
+* pomocí systemové proměnné. Při startu tomcat přidáním JAVA proměnné -Damcr_app_dir=adresarkdebudeconfig.json nebo
+* v nastavení context.xml aplikace
+
+## Struktura konfiguračního souboru
+Serverová a klientská část je v rámci svých oddílů vymezených složenými závorkami { "server": {}, "client":{} }. Minimální konfigurací serverové části je uživatel a heslo do API AMČR:
+
+
+    "amcrapi": { "url": "http://jmeno.serveru-s-api.cz/~uzid/isamcr-p-5-8-21/xmlrpc/0/?t=600", "user": "", "pwd": "", ... }
+
+Rozhraní má několik editovatelných částí, které si aplikace čte ze souborů nacházejících se v souborech konfiguračního adresáře. Takto lze editovat následující části:
+* about.html - text na hlavní stránce
+* news.html - text s novinkami v pravé části hlavní stránky
+
+Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html bude aktivní při rozhraní přepnutém do anglického jazyka. 
+
 Konfigurace aplikace se řídí dvěma soubory, zvášť pro serverovou a klientskou část:
 
 * Klientská část:
@@ -15,7 +43,7 @@ nebo
   
 Externě definovaný soubor slouží pro obě části konfigurace, serverovou a klientskou. 
 
-## Konfigurační soubor:
+# Konfigurační soubor:
 
 {
  "server": {},
@@ -39,26 +67,20 @@ Rozhranní má několik editovaltelných částí, které si aplikace čte ze so
 
 Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html bude aktivní při rozhraní přepnutém do anglického jazyka.
 
-
-
 //Umístění Solr z pohledu aplikačního serveru
 
 	"solrhost": "http://localhost:8983/solr/",
 
-//Název collection v solru.
+//Název collection v solru
 
 	"core": "amcr/",
 
 //Název kolekce v solru
  
 	"exportCore": "export/",
-
 	"csvRelationsCore": "relations/",
-
 	"dokumentsCore": "dokument/",
-
 	"handlers" : ["select", "full"],
-
 
 // Minimální uživatelská role pro spuštění indexace
 
@@ -67,68 +89,37 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 //Konfigurace překladu
 
 	"translations": {
-
 		"jazyk_dokumentu": {
-
 			"heslar": "jazyk_dokumentu",
-
 			"label": "caption"
 		},
-
 		"typ_dokumentu": {
-
 			"heslar": "typ_dokumentu",
-
 			"label": "caption"
-
 		},
-
 		"organizace_autora": {
-
 			"heslar": "organizace",
-
 			"label": "caption"
-
 		},
-
 		"pristupnost_dokument": {
-
 			"heslar": "pristupnost_dokument",
-
 			"label": "vyznam"
-
 		},
-
 		"rada": {
-
 			"heslar": "rada",
-
 			"label": "vysvetlivka"
-
 		},
-
 		"ulozeni_originalu": {
-
 			"heslar": "ulozeni_originalu",
-
 			"label": "caption"
-
 		},
-
 		"material_dokumentu": {
-
 			"heslar": "material_dokumentu",
-
 			"label": "caption"
-
 		},
-
 		"katastr": {
-
 			"heslar": "katastr",
-
 			"label": "caption"
-
 		},
 		"okres": {
 			"heslar": "okresy",
@@ -150,7 +141,6 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 		"text jiný": "texty",
 		"data analytická": "ddata",
 		"data geodetická": "ddata",
-		
 		"data geofyzikální": "ddata",
 		"data GPS": "ddata",
 		"data terénního výzkumu": "ddata",
@@ -165,7 +155,6 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
     "foto předmětu": "foto",
     "foto mikro": "foto",
     "foto konzervace": "foto",
-		
 		"letfoto krajiny": "lfoto",
 		"letfoto lokality": "lfoto",
 		"letfoto výzkumu": "lfoto",
@@ -173,9 +162,7 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 		"letfoto půdních příznaků": "lfoto",
 		"letfoto sněžných příznaků": "lfoto",
 		"letfoto stínových příznaků": "lfoto",
-		
-    
-		 "plán regionu": "mplany",
+		"plán regionu": "mplany",
 		"plán lokality": "mplany",
 		"plán výzkumu": "mplany",
 		"plán sondy": "mplany",
@@ -184,7 +171,6 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 		"mapa speciální": "mplany",
 		"mapa stará": "mplany",
 		"mapa historická": "mplany",
-				
 		"mapa EN/katastru": "mplany",
 		"mapa SMO5": "mplany",
 		"-": "neuvedeno"
@@ -234,10 +220,10 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 		"21": "foto"
 	},
   
-//Konfigurační parametry pro dotazování pre API. Používá se pro login
+//Konfigurační parametry pro dotazování pro API. Používá se pro login
 
 	"amcrapi": {
-		"url": "http://kryton.smartgis.cz/~smetak/isamcr-p-5-8-21/xmlrpc/0/?t=600",
+		"url": "http://jmeno.serveru-s-api.cz/~uzid/isamcr-p-5-8-21/xmlrpc/0/?t=600",
 		"user": "",
 		"pwd": "",
 		"params": {
@@ -262,7 +248,7 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 		"externi_zdroj"
 	],
 
-//Seznam vazebnych tabulek
+//Seznam vazebných tabulek
 
 	"csvRelationTables": [
 		"vazba_projekt_akce",
@@ -276,7 +262,7 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 
 //Seznam indexovaných poli v každé tabulce
 
-	"indexFieldsByType":{
+      "indexFieldsByType":{
 		"extra_data": [
       "datum_vzniku",
       "pas",
@@ -300,8 +286,6 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
       "rok_do",
       "osoby"
       ],
-        
-        
 		"akce": ["stav","pristupnost","ident_cely","okres","katastr","dalsi_katastry","vedouci_akce",
 			"organizace","vedouci_akce_ostatni","organizace_ostatni","lokalizace","datum_zahajeni_v",
 			"datum_ukonceni_v","hlavni_typ","vedlejsi_typ","poznamka","ulozeni_nalezu"],
@@ -309,8 +293,8 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 			"dalsi_katastry","nazev","druh","popis","poznamka"],
 		"soubor": ["nazev","rozsah","mimetype","size_bytes","filepath"],
 		"komponenta":["ident_cely","obdobi","jistota","presna_datace","areal",
-			 "aktivita_sidlistni","aktivita_pohrebni","aktivita_vyrobni","aktivita_tezebni","aktivita_kultovni",
-			 "aktivita_komunikace","aktivita_deponovani","aktivita_boj","aktivita_jina","aktivita_intruze","poznamka"],
+		 "aktivita_sidlistni","aktivita_pohrebni","aktivita_vyrobni","aktivita_tezebni","aktivita_kultovni",
+	 "aktivita_komunikace","aktivita_deponovani","aktivita_boj","aktivita_jina","aktivita_intruze","poznamka"],
 		"nalez":["typ_nalezu","kategorie","druh_nalezu","specifikace","pocet","poznamka"],
 		"pian":["ident_cely","geom","presnost","typ","centroid_e","centroid_n"]
 	},
@@ -345,7 +329,7 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 
 //Hesláře
 
-	"heslare":[
+    "heslare":[
     "organizace",
     "uzivatele",
     "kraje",
@@ -401,14 +385,13 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
     "typ_material_rada",
     "druh_lokality_prvni",
     "druh_lokality_druha"
-
 	],
 
-//Adresář zdrojových obázků
+//Adresář zdrojových obrázků
 
 	"imagesDir": "%HOME%/AMCR - soubory/",
 
-//Adresář pro generovanych nahledu
+//Adresář pro generované náhledy
 
 	"thumbsDir": "%HOME%/.amcr/thumbs/",
 
@@ -417,11 +400,11 @@ Texty je možné lokalizovat pomoci sufixu s kódem jazyka. Např. about_en.html
 	"thumbWidth": 100,
 	"thumbHeight": 100,
 
-//Adresář velkých náhledu
+//Rozměry velkých náhledů
 
 	"mediumHeight": 1000,
 
-/Zpracovatelná velikost obrázků 
+//Zpracovatelná velikost obrázků 
 
 	"maxPixels": 5000000,
 
