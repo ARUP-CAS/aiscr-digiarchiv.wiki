@@ -1,7 +1,7 @@
 # Obsah:
 * [Digitální archiv AMČR](#digitální-archiv-amČr)
 * [Zdrojové kódy aplikací](#zdrojové-kódy-aplikací)
-* [Indexace](#indexace)
+* [Serverová část](#1--Serverov%C3%A1-%C4%8D%C3%A1st#serverov%C3%A1-%C4%8D%C3%A1st)
 * [Generovani nahledu](#generovani-nahledu)
 * [Lokalizace](#lokalizace)
 
