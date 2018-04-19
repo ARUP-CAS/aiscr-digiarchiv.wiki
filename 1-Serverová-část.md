@@ -43,9 +43,8 @@ Veškeré uživatelské změny konfigurace je potřeba dělat mimo root aplikace
 ### Struktura konfiguračního souboru
 Serverová a klientská část je v rámci svých oddílů vymezených složenými závorkami { "server": {}, "client":{} }. Minimální konfigurací serverové části je uživatel a heslo do API AMČR:
 
-   `
 
-  "amcrapi": { "url": "http://jmeno.serveru-s-api.cz/~uzid/isamcr-p-5-8-21/xmlrpc/0/?t=600", "user": "", "pwd": "", ... }
+    "amcrapi": { "url": "http://jmeno.serveru-s-api.cz/~uzid/isamcr-p-5-8-21/xmlrpc/0/?t=600", "user": "", "pwd": "", ... }
 
 Rozhraní má několik editovatelných částí, které si aplikace čte ze souborů nacházejících se v souborech konfiguračního adresáře. Takto lze editovat následující části:
 * about.html - text na hlavní stránce
