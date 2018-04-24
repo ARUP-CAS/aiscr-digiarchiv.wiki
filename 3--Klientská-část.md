@@ -1,3 +1,9 @@
+# Obsah:
+[Klientská část](#klientsk%C3%A1-%C4%8D%C3%A1st)
+* [Konfigurace](#konfigurace)
+* [Popis aplikace](#popis-aplikace)
+* [Uživatelské účty](#u%C5%BEivatelsk%C3%A9-%C3%BA%C4%8Dty)
+
 # Klientská část
 Klientská část je JavaScript aplikace Tomcatem předávána prohlížeči klienta, kde se spouští. Klientská část byla uchystána v Angular 2 frameworku s podporou bootstrap a leafletjs s OpenStreetMaps. Klientská část komunikuje s vybranými servlety pod Tomcatem. 
 
