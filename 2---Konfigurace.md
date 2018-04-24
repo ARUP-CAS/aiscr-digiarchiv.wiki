@@ -1,3 +1,13 @@
+# Obsah:
+[Konfigurace](#)
+* [Klientská část](#)
+* [Serverová část](#)
+* [Společná uživatelská část](#)
+* [Struktura konfiguračního souboru](#)
+* [](#)
+* [](#)
+* [](#)
+
 # Konfigurace
 O načítání konfigurace se stará ConfigServlet. Tento načte výchozí konfiguraci, jak je uchystána po buildu aplikace a následně do této výchozí konfigurace promítne uživatelskou konfiguraci, která leží mimo strukturu aplikace. Toto servlet dělá jak pro klientskou, tak pro serverovou část.
 
