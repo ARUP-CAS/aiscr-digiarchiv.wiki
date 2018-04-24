@@ -1,3 +1,7 @@
+# Obsah
+* [Serverová část](#1--Serverov%C3%A1-%C4%8D%C3%A1st#serverov%C3%A1-%C4%8D%C3%A1st)
+
+
 # Serverová část
 O serverovou část se stará Tomcat server. Serverovou část reprezentují jednotlivé servlety pro komunikaci s API AMČR, SOLR, servlety pro komunikaci s klientskou aplikací a ostatní podpůrné servlety. 
 
