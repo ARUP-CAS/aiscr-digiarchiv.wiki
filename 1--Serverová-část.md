@@ -1,5 +1,5 @@
 # Obsah
-* [Serverová část](#1--Serverov%C3%A1-%C4%8D%C3%A1st#serverov%C3%A1-%C4%8D%C3%A1st)
+* [Serverová část](#serverov%C3%A1-%C4%8D%C3%A1st)
 
 
 # Serverová část
