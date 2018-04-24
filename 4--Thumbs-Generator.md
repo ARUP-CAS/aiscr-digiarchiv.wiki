@@ -1,3 +1,8 @@
+# Obsah:
+[Thumbs Generator](#thumbs-generator)
+* [Popis](#popis)
+* [Konfigurace](#konfigurace)
+
 # Thumbs Generator
 ## Popis
 Samostatnou aplikací je Thumbs Generator pro vytváření náhledů. Thumbs Generator je java aplikace, která běží jako systémová služba pod neprivilegovaným uživatelem a má přístup k digitálním dokumentům systému AMČR a k tabulce v databázi s odkazy na tyto dokumenty. Aplikace generuje náhledy, které ukládá do struktury, ke které mají přístup vybrané servlety pod Tomcatem.
