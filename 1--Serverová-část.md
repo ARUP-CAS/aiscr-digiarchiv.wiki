@@ -1,6 +1,11 @@
 # Obsah
 * [Serverová část](#serverov%C3%A1-%C4%8D%C3%A1st)
-
+** [Používané servlety a jejich popis](#ou%C5%BE%C3%ADvan%C3%A9-servlety-a-jejich-popis)
+** [Struktura aplikace](#struktura-aplikace)
+** [Indexace](#indexace)
+** [Dotazování](#dotazov%C3%A1n%C3%AD)
+** [Lokalizace](#lokalizace)
+** [Používané služby API AMČR](#pou%C5%BE%C3%ADvan%C3%A9-slu%C5%BEby-api-am%C4%8Cr)
 
 # Serverová část
 O serverovou část se stará Tomcat server. Serverovou část reprezentují jednotlivé servlety pro komunikaci s API AMČR, SOLR, servlety pro komunikaci s klientskou aplikací a ostatní podpůrné servlety. 
