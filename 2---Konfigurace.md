@@ -4,6 +4,7 @@
 * [Serverová část](#serverov%C3%A1-%C4%8D%C3%A1st)
 * [Společná uživatelská část](#spole%C4%8Dn%C3%A1-u%C5%BEivatelsk%C3%A1-%C4%8D%C3%A1st)
 * [Struktura konfiguračního souboru](#struktura-konfigura%C4%8Dn%C3%ADho-souboru)
+
 [Konfigurační soubor](#konfigura%C4%8Dn%C3%AD-soubor)
 
 # Konfigurace
