@@ -37,7 +37,9 @@ Pro Tomcat se očekává vybuildovaná aplikace ve formátu balíku Web Archive.
 Aplikace indexuje existující databázi AMČR. Indexace získává data z exportu do csv formátu. Indexace probíhá dvoufázově:
 * v první fázi se indexují všechny pomocné tabulky do dvou core, relations a export
 * následně se indexuje core dokument, kde jsou dokumenty uložené s celou vazebnou strukturou
-Pro spuštění indexace slouží servlet IndexerServlet. Kompletní reindexaci dat vyvoláme zavoláním URL **url_aplikace/indexer?action=FULL**. Parametrem clean můžeme předem smazat index vyhledávacího systému, URL: **url_aplikace/indexer?action=FULL&clean=true**. Lze též indexovat pouze konkrétní dokument: **url_aplikace/indexer?action=INDEX_DOKUMENT&id=ident_cely_dokumentu**
+* Pro spuštění indexace slouží servlet IndexerServlet. Kompletní reindexaci dat vyvoláme zavoláním URL **url_aplikace/indexer?action=FULL**.
+* Parametrem clean můžeme předem smazat index vyhledávacího systému, URL: **url_aplikace/indexer?action=FULL&clean=true**.
+* Lze též indexovat pouze konkrétní dokument: **url_aplikace/indexer?action=INDEX_DOKUMENT&id=ident_cely_dokumentu**
 
 Další pomocná cores:
 * heslář pro zobrazení seznamu hodnot z různých heslářů.
